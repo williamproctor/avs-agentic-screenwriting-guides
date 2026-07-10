@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://williamproctor.github.io/avs-agentic-screenwriting-guides/sitemap.xml

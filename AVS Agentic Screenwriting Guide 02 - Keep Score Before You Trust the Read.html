@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keep Score Before You Trust the Read</title>
+<style>
+  :root {
+    --site-bg: #E8E1CF;
+    --paper: #F7F3EA;
+    --ink: #232019;
+    --ink-soft: #57503E;
+    --blue: #2D5DA8;
+    --pink: #A94F60;
+    --rule: #D9D1BC;
+    --dialogue-bg: rgba(45, 93, 168, 0.07);
+    --card-bg: #FCF9F1;
+    --code-bg: rgba(45, 93, 168, 0.09);
+    --shadow: 0 1px 2px rgba(46, 39, 24, 0.10), 0 8px 28px rgba(46, 39, 24, 0.13);
+    --mono: "Courier Prime", "Courier New", Courier, monospace;
+    --serif: Charter, "Iowan Old Style", Georgia, "Times New Roman", serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --site-bg: #12100B;
+      --paper: #201D15;
+      --ink: #E9E3D2;
+      --ink-soft: #ACA289;
+      --blue: #88AEE5;
+      --pink: #D6919D;
+      --rule: #3C3627;
+      --dialogue-bg: rgba(136, 174, 229, 0.09);
+      --card-bg: #272317;
+      --code-bg: rgba(136, 174, 229, 0.13);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 28px rgba(0, 0, 0, 0.45);
+    }
+  }
+  :root[data-theme="dark"] {
+    --site-bg: #12100B;
+    --paper: #201D15;
+    --ink: #E9E3D2;
+    --ink-soft: #ACA289;
+    --blue: #88AEE5;
+    --pink: #D6919D;
+    --rule: #3C3627;
+    --dialogue-bg: rgba(136, 174, 229, 0.09);
+    --card-bg: #272317;
+    --code-bg: rgba(136, 174, 229, 0.13);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 28px rgba(0, 0, 0, 0.45);
+  }
+  :root[data-theme="light"] {
+    --site-bg: #E8E1CF;
+    --paper: #F7F3EA;
+    --ink: #232019;
+    --ink-soft: #57503E;
+    --blue: #2D5DA8;
+    --pink: #A94F60;
+    --rule: #D9D1BC;
+    --dialogue-bg: rgba(45, 93, 168, 0.07);
+    --card-bg: #FCF9F1;
+    --code-bg: rgba(45, 93, 168, 0.09);
+    --shadow: 0 1px 2px rgba(46, 39, 24, 0.10), 0 8px 28px rgba(46, 39, 24, 0.13);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--site-bg);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 1.03rem;
+    line-height: 1.62;
+    padding: clamp(1.2rem, 4vw, 3.5rem) 1rem 4rem;
+  }
+  .wrap { max-width: 47rem; margin: 0 auto; }
+
+  a { color: var(--blue); }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  code {
+    font-family: var(--mono);
+    font-size: 0.86em;
+    background: var(--code-bg);
+    padding: 0.05em 0.35ch;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  strong { font-weight: 700; }
+
+  .masthead { text-align: center; margin-bottom: clamp(2rem, 5vw, 3.2rem); }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin: 0 0 1.3rem;
+  }
+  h1 {
+    font-family: var(--mono);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: clamp(1.35rem, 4.2vw, 2.05rem);
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.32em;
+    margin: 0 auto 1.2rem;
+    max-width: 34ch;
+    text-wrap: balance;
+  }
+  .subtitle {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 1.06rem;
+    max-width: 38rem;
+    margin: 0 auto 1.5rem;
+    text-wrap: balance;
+  }
+  .intro {
+    max-width: 38rem;
+    margin: 0 auto 1.4rem;
+    text-align: left;
+  }
+  .intro .convention { font-style: italic; color: var(--ink-soft); }
+  .prepared {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  .sheet {
+    position: relative;
+    background: var(--paper);
+    border-radius: 2px;
+    box-shadow: var(--shadow);
+    padding: clamp(1.6rem, 5vw, 3.1rem) clamp(1.3rem, 5.5vw, 3.4rem) clamp(1.6rem, 5vw, 2.6rem) clamp(2.2rem, 7vw, 4rem);
+    margin: 0 0 2.4rem;
+  }
+  .sheet::before {
+    content: "";
+    position: absolute;
+    left: 0.85rem;
+    top: 0;
+    bottom: 0;
+    width: 18px;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle 7px at 9px 12%, var(--site-bg) 6px, transparent 7px),
+      radial-gradient(circle 7px at 9px 50%, var(--site-bg) 6px, transparent 7px),
+      radial-gradient(circle 7px at 9px 88%, var(--site-bg) 6px, transparent 7px);
+  }
+  .pagenum {
+    position: absolute;
+    top: 1.15rem;
+    right: clamp(1.3rem, 5.5vw, 3.4rem);
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+  .trans {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    margin: 0 0 1.6rem;
+  }
+  .trans-out { text-align: right; margin: 2rem 0 0; }
+  .slug {
+    font-family: var(--mono);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin: 0 0 1.1rem;
+  }
+  .sheet p { margin: 0 0 1rem; }
+  .rules {
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 1.4rem;
+    padding: 0.8rem 0;
+  }
+  .rules p { margin-bottom: 0.45rem; }
+  .rules p:last-child { margin-bottom: 0; }
+
+  ol.steps {
+    list-style: none;
+    counter-reset: step;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+  ol.steps > li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 2.3rem;
+  }
+  ol.steps > li::before {
+    content: counter(step) ".";
+    position: absolute;
+    left: 0;
+    top: 0.05em;
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--blue);
+  }
+  ol.steps > li > p { margin-bottom: 0.7rem; }
+  ol.steps > li > :last-child { margin-bottom: 0; }
+
+  .dialogue { max-width: 30rem; margin: 1.25rem auto; }
+  .sheet .dialogue p { margin: 0; }
+  .cue {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-align: center;
+    margin: 0;
+  }
+  .sheet .dialogue p.paren {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    text-align: center;
+    margin: 0 0 0.4rem;
+  }
+  .lines {
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    background: var(--dialogue-bg);
+    padding: 0.85rem 1.05rem;
+    border-radius: 2px;
+    margin: 0;
+  }
+
+  .rubric-line,
+  .ready-check,
+  .mode-strip,
+  .recovery {
+    border: 1px solid var(--rule);
+    background: var(--card-bg);
+    padding: 0.75rem 0.95rem;
+    border-radius: 2px;
+  }
+  .rubric-line {
+    font-family: var(--mono);
+    font-size: 0.84rem;
+    line-height: 1.55;
+    margin: 0.9rem 0 0;
+  }
+  .rubric-line .flag { color: var(--pink); font-weight: 700; letter-spacing: 0.05em; }
+  .ready-check { margin: 0.8rem 0 0; }
+  .ready-check p:last-child,
+  .mode-strip p:last-child,
+  .recovery p:last-child { margin-bottom: 0; }
+  .mode-strip {
+    font-family: var(--mono);
+    font-size: 0.84rem;
+    line-height: 1.55;
+    margin: 0 0 1.2rem;
+  }
+  .mode-strip strong { color: var(--blue); letter-spacing: 0.04em; }
+  .recovery { margin: 1rem 0; }
+  .expected {
+    color: var(--ink-soft);
+    font-style: italic;
+    font-size: 0.93em;
+    margin-top: -0.25rem;
+  }
+  .aside-label {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 0 0 0.55rem;
+  }
+  .folder-map {
+    border: 1px solid var(--rule);
+    background: var(--card-bg);
+    border-radius: 2px;
+    padding: 1rem 1.15rem;
+    margin: 1.2rem 0;
+    overflow-x: auto;
+  }
+  .fm-row { display: flex; gap: 1.5ch; align-items: baseline; padding: 0.1rem 0; }
+  .fm-name {
+    font-family: var(--mono);
+    font-size: 0.84rem;
+    font-weight: 700;
+    white-space: pre;
+    flex-shrink: 0;
+  }
+  .fm-name .tree { color: var(--ink-soft); font-weight: 400; }
+  .fm-desc { font-size: 0.86rem; color: var(--ink-soft); font-style: italic; }
+
+  .runin { font-weight: 700; }
+  .section-block { break-inside: avoid; }
+  ul.habits { margin: 0.2rem 0 1rem; padding-left: 1.15rem; }
+  ul.habits li { margin-bottom: 0.5rem; }
+  ul.habits li::marker { color: var(--blue); }
+
+  .credits {
+    margin-top: 2.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .site-footer {
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    letter-spacing: 0.06em;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .masthead, .sheet, .site-footer {
+      animation: fadein 0.9s ease-out both;
+    }
+    .sheet#page-1 { animation-delay: 0.15s; }
+    .sheet#page-2 { animation-delay: 0.3s; }
+    .site-footer { animation-delay: 0.4s; }
+    @keyframes fadein {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: none; }
+    }
+  }
+  @media (max-width: 540px) {
+    .sheet::before { display: none; }
+    .sheet { padding-left: 1.3rem; }
+    .fm-row { flex-wrap: wrap; gap: 0.2ch 1.5ch; }
+  }
+
+  @page { size: Letter; margin: 0; }
+  @media print {
+    :root,
+    :root[data-theme="dark"],
+    :root[data-theme="light"] {
+      --site-bg: #F7F3EA;
+      --paper: #F7F3EA;
+      --ink: #232019;
+      --ink-soft: #6C6451;
+      --blue: #2D5DA8;
+      --pink: #A94F60;
+      --rule: #D9D1BC;
+      --dialogue-bg: #E9EDF2;
+      --card-bg: #FCF9F1;
+      --code-bg: #ECEAE2;
+    }
+    html,
+    body {
+      width: 8.5in;
+      margin: 0;
+      padding: 0;
+      background: var(--paper) !important;
+      color: var(--ink) !important;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+    .masthead,
+    .sheet,
+    .site-footer {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    body {
+      font-size: 8.45pt;
+      line-height: 1.3;
+    }
+    .wrap { width: 8.5in; max-width: none; margin: 0; }
+    .masthead {
+      position: absolute;
+      z-index: 2;
+      top: 0.36in;
+      left: 0.55in;
+      right: 0.55in;
+      height: 1.55in;
+      margin: 0;
+    }
+    .eyebrow {
+      font-size: 6.2pt;
+      letter-spacing: 0.16em;
+      margin: 0 0 0.08in;
+    }
+    h1 {
+      font-size: 14.5pt;
+      line-height: 1.12;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.08in;
+      margin: 0 auto 0.08in;
+      max-width: 7.2in;
+    }
+    .subtitle {
+      font-size: 8pt;
+      line-height: 1.25;
+      max-width: 6.4in;
+      margin: 0 auto 0.08in;
+    }
+    .intro {
+      font-size: 7.65pt;
+      line-height: 1.28;
+      max-width: 6.25in;
+      margin: 0 auto 0.08in;
+      text-align: center;
+    }
+    .prepared {
+      font-size: 5.8pt;
+      letter-spacing: 0.12em;
+    }
+    .sheet {
+      width: 8.5in;
+      height: 11in;
+      margin: 0;
+      border-radius: 0;
+      box-shadow: none;
+      overflow: hidden;
+      break-after: page;
+    }
+    .sheet::before { display: none; }
+    .pagenum {
+      top: 0.3in;
+      right: 0.56in;
+      font-size: 6.8pt;
+    }
+    #page-1 {
+      padding: 2.04in 0.54in 0.38in;
+      column-count: 2;
+      column-gap: 0.4in;
+      column-fill: auto;
+    }
+    #page-2 {
+      padding: 0.61in 0.54in 0.72in;
+      column-count: 2;
+      column-gap: 0.4in;
+      column-fill: auto;
+      position: relative;
+      break-after: auto;
+    }
+    #page-2 .slug { margin-top: 0; }
+    .trans {
+      font-size: 6.4pt;
+      margin: 0 0 0.11in;
+    }
+    .trans-out { margin: 0.13in 0 0; }
+    .slug {
+      font-size: 8.2pt;
+      line-height: 1.15;
+      margin: 0 0 0.11in;
+    }
+    .sheet p { margin: 0 0 0.075in; }
+    .rules {
+      border: 0;
+      padding: 0;
+      margin: 0 0 0.11in;
+    }
+    .rules p { margin-bottom: 0.035in; }
+    ol.steps {
+      display: block;
+      margin: 0;
+      padding: 0;
+    }
+    ol.steps > li {
+      padding-left: 0.22in;
+      margin: 0 0 0.105in;
+      break-inside: avoid;
+    }
+    ol.steps > li::before {
+      font-size: 7.8pt;
+      top: 0.01in;
+    }
+    ol.steps > li > p { margin-bottom: 0.055in; }
+    .column-break { break-before: column; }
+    .dialogue {
+      max-width: 3.05in;
+      margin: 0.07in auto 0.09in;
+      break-inside: avoid;
+    }
+    .cue { font-size: 6.1pt; }
+    .sheet .dialogue p.paren {
+      font-size: 5.7pt;
+      margin-bottom: 0.035in;
+    }
+    .lines {
+      font-size: 6.65pt;
+      line-height: 1.35;
+      padding: 0.09in 0.1in;
+    }
+    code {
+      font-size: 0.84em;
+      padding: 0 0.25ch;
+    }
+    .rubric-line {
+      font-size: 6.15pt;
+      line-height: 1.35;
+      padding: 0.075in 0.09in;
+      margin: 0.07in 0 0.08in;
+    }
+    .ready-check,
+    .mode-strip,
+    .recovery {
+      padding: 0.075in 0.09in;
+      margin: 0.07in 0;
+    }
+    .mode-strip {
+      font-size: 6.55pt;
+      line-height: 1.35;
+      margin-bottom: 0.1in;
+    }
+    .expected {
+      font-size: 7.3pt;
+      margin-top: -0.02in;
+    }
+    .aside-label {
+      font-size: 5.8pt;
+      margin-bottom: 0.035in;
+    }
+    .folder-map {
+      padding: 0.08in 0.1in;
+      margin: 0.08in 0 0.1in;
+      overflow: visible;
+      break-inside: avoid;
+    }
+    .fm-row { gap: 0.8ch; padding: 0; line-height: 1.25; }
+    .fm-name { font-size: 6.1pt; }
+    .fm-desc { font-size: 6.15pt; }
+    .section-block { break-inside: avoid; }
+    ul.habits {
+      margin: 0.02in 0 0.08in;
+      padding-left: 0.17in;
+    }
+    ul.habits li { margin-bottom: 0.045in; }
+    .credits {
+      position: absolute;
+      left: 0.54in;
+      right: 0.54in;
+      bottom: 0.28in;
+      margin: 0;
+      padding-top: 0.09in;
+      font-size: 5.7pt;
+    }
+    .site-footer { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="eyebrow">AVS &middot; Screenwriting Team &middot; Field Guide 2 of 6</p>
+    <h1>Keep Score Before You Trust the Read</h1>
+    <p class="subtitle">Turning self-coverage into measured trust — and knowing where it blinds you</p>
+    <div class="intro">
+      <p>Self-coverage becomes useful when its claims are recorded before review and tested against the notes that actually return. Page one freezes a scorable preflight. Page two grades it, finds blind spots and false alarms, and turns repeated outcomes into human-reviewed rubric proposals. <span class="convention">Anything set as dialogue is an instruction you can give the agent word for word; adapt names, dates, and files to the production.</span></p>
+    </div>
+    <p class="prepared">Prepared for the AVS screenwriting team &middot; July 2026</p>
+  </header>
+
+  <section class="sheet" id="page-1" aria-label="Page one">
+    <span class="pagenum" aria-hidden="true">1.</span>
+    <p class="trans">Fade in:</p>
+    <h2 class="slug">Turn the preflight into a record</h2>
+
+    <p>Self-coverage already makes provisional claims about what a committee may flag. Without a dated record, those claims disappear when the real notes arrive, and memory quietly grades the agent in its own favor. Calibration begins by separating what the preflight actually said from what hindsight wishes it had said.</p>
+
+    <div class="rules">
+      <p><strong>Rule 1: Score only specific concerns filed before send-up.</strong></p>
+      <p><strong>Rule 2: Preserve ambiguity, conflict, and contrary evidence.</strong> A generous match teaches nothing.</p>
+      <p><strong>Rule 3: Patterns earn proposals, not automatic rules.</strong> A person decides what changes the rubric.</p>
+    </div>
+
+    <ol class="steps">
+      <li>
+        <p><strong>Give every production its own ledger.</strong> Save self-coverage under <code>projects/[production]/coverage/</code> and add <code>predictions/</code> beside it. Keep three artifacts there: a dated prediction file for each draft, a cumulative <code>scorecard.md</code>, and a <code>watch-list.md</code>. Predictions say what the preflight expected; the scorecard records what happened; the watch-list gathers repeated outcomes worth examining. Keep the draft identifier consistent across coverage, prediction, notes, and scorecard so comparisons cannot quietly cross versions.</p>
+      </li>
+
+      <li>
+        <p><strong>Make each concern scorable.</strong> A prediction must name the draft and filing date, page or beat, substantive issue, rubric criterion, original source note, and confidence. &ldquo;The middle may drag&rdquo; is too vague. &ldquo;On p. 9, the time jump may obscure chronology under the clarity criterion&rdquo; can be tested. Confidence records uncertainty; it does not rescue a weak claim. If the agent cannot point to a location, criterion, and source, keep the thought in coverage but out of the ledger. Split bundled concerns: pacing and motive at the same beat are two claims, and either may survive while the other fails.</p>
+      </li>
+
+      <li>
+        <p><strong>Save the coverage before extracting predictions.</strong></p>
+        <div class="dialogue">
+          <p class="cue">The Writer</p>
+          <p class="paren">(to the agent)</p>
+          <p class="lines">ASK only. Read <code>projects/return-visit/draft-3.pdf</code> against <code>rubrics/committee.md</code> and the reviewer profile for this stage. Write cited coverage to <code>projects/return-visit/coverage/2026-07-10-draft-3.md</code>; separate evidence, inference, and conflict. Do not fix or edit the draft.</p>
+        </div>
+        <p class="expected"><strong>You should get:</strong> a named coverage file that preserves the complete preflight. <strong>Next:</strong> verify its citations before freezing predictions.</p>
+      </li>
+
+      <li>
+        <p><strong>Freeze the record before the draft leaves.</strong></p>
+        <div class="dialogue">
+          <p class="cue">The Writer</p>
+          <p class="paren">(to the agent)</p>
+          <p class="lines">ASK only. Copy every concern from <code>projects/return-visit/coverage/2026-07-10-draft-3.md</code> into <code>projects/return-visit/predictions/2026-07-10-draft-3.md</code>. For each, record page or beat, rubric criterion, original source note, and confidence. Do not add concerns or change the draft.</p>
+        </div>
+        <p class="expected"><strong>You should get:</strong> a dated, frozen list traceable to coverage and evidence. <strong>Next:</strong> skim it, correct any misstatement, save it, then send the draft up.</p>
+      </li>
+
+      <li>
+        <p><strong>Protect the before-and-after line.</strong> Once the draft goes up, do not revise its prediction file. When notes return, archive them verbatim with reviewer, date, stage, and draft. Work from the scorecard, never by cleaning the frozen record. If you discover an error later, append it to <code>projects/return-visit/predictions/corrections.md</code> with discovery time and affected prediction.</p>
+        <div class="dialogue">
+          <p class="cue">The Writer</p>
+          <p class="paren">(to the agent)</p>
+          <p class="lines">After I attach or paste the returned notes: PROPOSE only. Prepare <code>evidence/return-visit/draft-3-notes.md</code>. Add reviewer, date, stage, and draft metadata; preserve the note text verbatim. Show the complete target file and stop before saving it.</p>
+        </div>
+        <p class="expected"><strong>You should get:</strong> a named evidence file with unchanged note text. <strong>Next:</strong> verify it against the source, approve the save, and freeze it.</p>
+
+        <div class="folder-map">
+          <p class="aside-label">One scorable concern</p>
+          <div class="fm-row"><span class="fm-name">PREDICTION 03</span><span class="fm-desc">p. 9 time jump</span></div>
+          <div class="fm-row"><span class="fm-name">Criterion</span><span class="fm-desc">clarity / chronology</span></div>
+          <div class="fm-row"><span class="fm-name">Source</span><span class="fm-desc">Ryan note, 2026-05-14, draft 2</span></div>
+          <div class="fm-row"><span class="fm-name">Confidence</span><span class="fm-desc">medium</span></div>
+          <div class="fm-row"><span class="fm-name">Outcome</span><span class="fm-desc">pending</span></div>
+        </div>
+      </li>
+
+    </ol>
+
+    <div class="ready-check">
+      <p class="aside-label">Ready when</p>
+      <p>You can open one frozen prediction file and identify exactly what was expected, where, why, and when it was recorded — without looking at the later notes.</p>
+    </div>
+
+    <p class="trans trans-out">Cut to:</p>
+  </section>
+
+  <section class="sheet" id="page-2" aria-label="Page two">
+    <span class="pagenum" aria-hidden="true">2.</span>
+    <h2 class="slug">Let the notes grade the preflight</h2>
+
+    <p>The scorecard measures usefulness against observed notes, not objective story truth and not access to a reviewer&rsquo;s mind. Silence does not prove a predicted concern was artistically wrong; a committee may notice an issue and choose not to mention it. Score only what the record supports.</p>
+
+    <p><span class="runin">Pair the records in both directions.</span> Match predictions to notes by substance and location, then read the notes backward for concerns the preflight missed. Classify substantive issues, not matching phrases. Repeated misses, false alarms, disputed matches, and contrary examples may enter the watch-list; one round does not rewrite a rubric.</p>
+
+    <div class="section-block">
+      <p><span class="runin">Use four classifications.</span></p>
+      <ul class="habits">
+        <li><strong>Hit:</strong> the note raises the same substantive issue at the same location.</li>
+        <li><strong>Miss:</strong> the committee raises a material issue absent from the predictions.</li>
+        <li><strong>False alarm:</strong> the prediction is not raised and creates no visible problem in the observed review.</li>
+        <li><strong>Unresolved:</strong> wording or location overlaps, but the evidence is too ambiguous to classify.</li>
+      </ul>
+      <p>Keep unresolved cases unresolved. Do not turn a thematic resemblance into a hit or treat every unmentioned concern as a definitive false alarm. Classification describes the alignment between two records; it does not rank the note, the writer, or the draft. Quote enough context to let another person challenge the match.</p>
+    </div>
+
+    <div class="section-block">
+      <div class="dialogue">
+        <p class="cue">The Writer</p>
+        <p class="paren">(to the agent)</p>
+        <p class="lines">ASK only. Compare <code>evidence/return-visit/draft-3-notes.md</code> with <code>projects/return-visit/predictions/2026-07-10-draft-3.md</code>. Classify each item as hit, miss, false alarm, or unresolved. Quote both files for every classification. Change neither source file.</p>
+      </div>
+      <p class="expected"><strong>You should get:</strong> a source-linked score with ambiguity preserved. <strong>Next:</strong> approve or correct each classification before it enters <code>scorecard.md</code>.</p>
+      <div class="dialogue">
+        <p class="cue">The Writer</p>
+        <p class="paren">(to the agent)</p>
+        <p class="lines">APPLY only my approved classifications to <code>projects/return-visit/predictions/scorecard.md</code>. Append this round; do not rewrite earlier rounds. Update <code>projects/return-visit/predictions/watch-list.md</code> only for a repeated pattern. Show the diff; leave notes and predictions unchanged.</p>
+      </div>
+      <p class="expected"><strong>You should get:</strong> one appended round and, only when warranted, a traceable watch-list entry. <strong>Next:</strong> inspect the diff before saving the snapshot.</p>
+    </div>
+
+    <div class="section-block">
+      <p><span class="runin">Read categories, not a vanity percentage.</span> Hits identify checks that usefully direct attention. Misses reveal where the rubric or its application may be blind. False alarms consume attention and can pressure a writer away from a sound choice. There is no universal acceptable hit rate: stage, reviewer mix, draft condition, and note-taking habits all change what can be observed.</p>
+    </div>
+
+    <div class="section-block">
+      <div class="dialogue">
+        <p class="cue">The Writer</p>
+        <p class="paren">(to the agent)</p>
+        <p class="lines">ASK only. Read the last six rounds in <code>projects/return-visit/predictions/scorecard.md</code>. Name recurring misses and false alarms by rubric category. Show supporting rounds and contrary examples. Do not propose a rule from one outcome.</p>
+      </div>
+      <p class="expected"><strong>You should get:</strong> a small pattern report, not a verdict. <strong>Next:</strong> decide which patterns belong on the watch-list.</p>
+    </div>
+
+    <div class="section-block">
+      <p>Independence matters more than volume. Six drafts shaped by one repeated note may be one signal, not six. Before changing a criterion, ask whether the pattern survives different rounds, stages, or reviewers and whether an exception explains it.</p>
+      <div class="dialogue">
+        <p class="cue">The Writer</p>
+        <p class="paren">(to the agent)</p>
+        <p class="lines">PROPOSE only. For watch-list items supported by at least two independent rounds, draft a rubric addition, softening, or retirement. Cite the underlying notes, state confidence and exceptions, and show the proposed diff. Change nothing until I approve.</p>
+      </div>
+      <p class="expected"><strong>You should get:</strong> inspectable proposals grounded in multiple rounds. <strong>Next:</strong> adopt, revise, defer, or reject each proposal.</p>
+    </div>
+
+    <div class="section-block">
+      <p><span class="runin">Habits that compound.</span></p>
+      <ul class="habits">
+        <li>File before send-up; score only after notes return.</li>
+        <li>Quote both sides of every claimed match.</li>
+        <li>Count unresolved as unresolved and retain contrary examples.</li>
+        <li>Review category patterns, not one dramatic round.</li>
+        <li>Keep raw predictions and notes unchanged.</li>
+      </ul>
+    </div>
+
+    <div class="recovery">
+      <p class="aside-label">When the score cannot be trusted</p>
+      <p>If the agent rewrites a prediction after seeing notes, matches by vague theme, or cannot quote both sources, discard that score. Restore the frozen file and rescore narrowly. Do not repair contaminated evidence with a confident explanation.</p>
+    </div>
+
+    <p><span class="runin">Guardrail.</span> Calibration is not clairvoyance. The ledger cannot prove what the committee noticed, what a reviewer privately thought, or whether an unmentioned concern was artistically valid. It can show where self-coverage has been useful, noisy, or blind under observed review conditions. Use that record to direct human attention, never to replace judgment.</p>
+
+    <div class="ready-check">
+      <p class="aside-label">Proof of done</p>
+      <p>After several real cycles, you can show two useful categories, one recurring miss, one repeated false alarm, and one human-approved rubric decision — with the notes and frozen predictions behind each conclusion.</p>
+    </div>
+
+    <p class="trans trans-out">Fade out.</p>
+
+    <div class="credits">
+      <span>AVS &middot; Audio Video Services</span>
+      <span>Calibration &middot; Guide 2 of 6</span>
+      <span>Agentic Screenwriting Field Guide &middot; 2 pp.</span>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>Calibration depends on frozen records, verbatim notes, preserved uncertainty, and human approval of every rubric change</p>
+  </footer>
+
+</div>
+</body>
+</html>

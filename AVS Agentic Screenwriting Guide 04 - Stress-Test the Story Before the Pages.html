@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stress-Test the Story Before the Pages</title>
+<style>
+  :root {
+    --site-bg: #E8E1CF;
+    --paper: #F7F3EA;
+    --ink: #232019;
+    --ink-soft: #57503E;
+    --blue: #2D5DA8;
+    --pink: #A94F60;
+    --rule: #D9D1BC;
+    --dialogue-bg: rgba(45, 93, 168, 0.07);
+    --card-bg: #FCF9F1;
+    --code-bg: rgba(45, 93, 168, 0.09);
+    --shadow: 0 1px 2px rgba(46, 39, 24, 0.10), 0 8px 28px rgba(46, 39, 24, 0.13);
+    --mono: "Courier Prime", "Courier New", Courier, monospace;
+    --serif: Charter, "Iowan Old Style", Georgia, "Times New Roman", serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --site-bg: #12100B;
+      --paper: #201D15;
+      --ink: #E9E3D2;
+      --ink-soft: #ACA289;
+      --blue: #88AEE5;
+      --pink: #D6919D;
+      --rule: #3C3627;
+      --dialogue-bg: rgba(136, 174, 229, 0.09);
+      --card-bg: #272317;
+      --code-bg: rgba(136, 174, 229, 0.13);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 28px rgba(0, 0, 0, 0.45);
+    }
+  }
+  :root[data-theme="dark"] {
+    --site-bg: #12100B;
+    --paper: #201D15;
+    --ink: #E9E3D2;
+    --ink-soft: #ACA289;
+    --blue: #88AEE5;
+    --pink: #D6919D;
+    --rule: #3C3627;
+    --dialogue-bg: rgba(136, 174, 229, 0.09);
+    --card-bg: #272317;
+    --code-bg: rgba(136, 174, 229, 0.13);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 28px rgba(0, 0, 0, 0.45);
+  }
+  :root[data-theme="light"] {
+    --site-bg: #E8E1CF;
+    --paper: #F7F3EA;
+    --ink: #232019;
+    --ink-soft: #57503E;
+    --blue: #2D5DA8;
+    --pink: #A94F60;
+    --rule: #D9D1BC;
+    --dialogue-bg: rgba(45, 93, 168, 0.07);
+    --card-bg: #FCF9F1;
+    --code-bg: rgba(45, 93, 168, 0.09);
+    --shadow: 0 1px 2px rgba(46, 39, 24, 0.10), 0 8px 28px rgba(46, 39, 24, 0.13);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--site-bg);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 1.03rem;
+    line-height: 1.62;
+    padding: clamp(1.2rem, 4vw, 3.5rem) 1rem 4rem;
+  }
+  .wrap { max-width: 47rem; margin: 0 auto; }
+
+  a { color: var(--blue); }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  code {
+    font-family: var(--mono);
+    font-size: 0.86em;
+    background: var(--code-bg);
+    padding: 0.05em 0.35ch;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  strong { font-weight: 700; }
+
+  .masthead { text-align: center; margin-bottom: clamp(2rem, 5vw, 3.2rem); }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin: 0 0 1.3rem;
+  }
+  h1 {
+    font-family: var(--mono);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: clamp(1.35rem, 4.2vw, 2.05rem);
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.32em;
+    margin: 0 auto 1.2rem;
+    max-width: 34ch;
+    text-wrap: balance;
+  }
+  .subtitle {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 1.06rem;
+    max-width: 38rem;
+    margin: 0 auto 1.5rem;
+    text-wrap: balance;
+  }
+  .intro {
+    max-width: 38rem;
+    margin: 0 auto 1.4rem;
+    text-align: left;
+  }
+  .intro .convention { font-style: italic; color: var(--ink-soft); }
+  .prepared {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  .sheet {
+    position: relative;
+    background: var(--paper);
+    border-radius: 2px;
+    box-shadow: var(--shadow);
+    padding: clamp(1.6rem, 5vw, 3.1rem) clamp(1.3rem, 5.5vw, 3.4rem) clamp(1.6rem, 5vw, 2.6rem) clamp(2.2rem, 7vw, 4rem);
+    margin: 0 0 2.4rem;
+  }
+  .sheet::before {
+    content: "";
+    position: absolute;
+    left: 0.85rem;
+    top: 0;
+    bottom: 0;
+    width: 18px;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle 7px at 9px 12%, var(--site-bg) 6px, transparent 7px),
+      radial-gradient(circle 7px at 9px 50%, var(--site-bg) 6px, transparent 7px),
+      radial-gradient(circle 7px at 9px 88%, var(--site-bg) 6px, transparent 7px);
+  }
+  .pagenum {
+    position: absolute;
+    top: 1.15rem;
+    right: clamp(1.3rem, 5.5vw, 3.4rem);
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+  .trans {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    margin: 0 0 1.6rem;
+  }
+  .trans-out { text-align: right; margin: 2rem 0 0; }
+  .slug {
+    font-family: var(--mono);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin: 0 0 1.1rem;
+  }
+  .sheet p { margin: 0 0 1rem; }
+  .rules {
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 1.4rem;
+    padding: 0.8rem 0;
+  }
+  .rules p { margin-bottom: 0.45rem; }
+  .rules p:last-child { margin-bottom: 0; }
+
+  ol.steps {
+    list-style: none;
+    counter-reset: step;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+  ol.steps > li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 2.3rem;
+  }
+  ol.steps > li::before {
+    content: counter(step) ".";
+    position: absolute;
+    left: 0;
+    top: 0.05em;
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--blue);
+  }
+  ol.steps > li > p { margin-bottom: 0.7rem; }
+  ol.steps > li > :last-child { margin-bottom: 0; }
+
+  .dialogue { max-width: 30rem; margin: 1.25rem auto; }
+  .sheet .dialogue p { margin: 0; }
+  .cue {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-align: center;
+    margin: 0;
+  }
+  .sheet .dialogue p.paren {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    text-align: center;
+    margin: 0 0 0.4rem;
+  }
+  .lines {
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    background: var(--dialogue-bg);
+    padding: 0.85rem 1.05rem;
+    border-radius: 2px;
+    margin: 0;
+  }
+
+  .rubric-line,
+  .ready-check,
+  .mode-strip,
+  .recovery {
+    border: 1px solid var(--rule);
+    background: var(--card-bg);
+    padding: 0.75rem 0.95rem;
+    border-radius: 2px;
+  }
+  .rubric-line {
+    font-family: var(--mono);
+    font-size: 0.84rem;
+    line-height: 1.55;
+    margin: 0.9rem 0 0;
+  }
+  .rubric-line .flag { color: var(--pink); font-weight: 700; letter-spacing: 0.05em; }
+  .ready-check { margin: 0.8rem 0 0; }
+  .ready-check p:last-child,
+  .mode-strip p:last-child,
+  .recovery p:last-child { margin-bottom: 0; }
+  .mode-strip {
+    font-family: var(--mono);
+    font-size: 0.84rem;
+    line-height: 1.55;
+    margin: 0 0 1.2rem;
+  }
+  .mode-strip strong { color: var(--blue); letter-spacing: 0.04em; }
+  .recovery { margin: 1rem 0; }
+  .expected {
+    color: var(--ink-soft);
+    font-style: italic;
+    font-size: 0.93em;
+    margin-top: -0.25rem;
+  }
+  .aside-label {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 0 0 0.55rem;
+  }
+  .folder-map {
+    border: 1px solid var(--rule);
+    background: var(--card-bg);
+    border-radius: 2px;
+    padding: 1rem 1.15rem;
+    margin: 1.2rem 0;
+    overflow-x: auto;
+  }
+  .fm-row { display: flex; gap: 1.5ch; align-items: baseline; padding: 0.1rem 0; }
+  .fm-name {
+    font-family: var(--mono);
+    font-size: 0.84rem;
+    font-weight: 700;
+    white-space: pre;
+    flex-shrink: 0;
+  }
+  .fm-name .tree { color: var(--ink-soft); font-weight: 400; }
+  .fm-desc { font-size: 0.86rem; color: var(--ink-soft); font-style: italic; }
+
+  .runin { font-weight: 700; }
+  .section-block { break-inside: avoid; }
+  ul.habits { margin: 0.2rem 0 1rem; padding-left: 1.15rem; }
+  ul.habits li { margin-bottom: 0.5rem; }
+  ul.habits li::marker { color: var(--blue); }
+
+  .credits {
+    margin-top: 2.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .site-footer {
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    letter-spacing: 0.06em;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .masthead, .sheet, .site-footer {
+      animation: fadein 0.9s ease-out both;
+    }
+    .sheet#page-1 { animation-delay: 0.15s; }
+    .sheet#page-2 { animation-delay: 0.3s; }
+    .site-footer { animation-delay: 0.4s; }
+    @keyframes fadein {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: none; }
+    }
+  }
+  @media (max-width: 540px) {
+    .sheet::before { display: none; }
+    .sheet { padding-left: 1.3rem; }
+    .fm-row { flex-wrap: wrap; gap: 0.2ch 1.5ch; }
+  }
+
+  @page { size: Letter; margin: 0; }
+  @media print {
+    :root,
+    :root[data-theme="dark"],
+    :root[data-theme="light"] {
+      --site-bg: #F7F3EA;
+      --paper: #F7F3EA;
+      --ink: #232019;
+      --ink-soft: #6C6451;
+      --blue: #2D5DA8;
+      --pink: #A94F60;
+      --rule: #D9D1BC;
+      --dialogue-bg: #E9EDF2;
+      --card-bg: #FCF9F1;
+      --code-bg: #ECEAE2;
+    }
+    html,
+    body {
+      width: 8.5in;
+      margin: 0;
+      padding: 0;
+      background: var(--paper) !important;
+      color: var(--ink) !important;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+    .masthead,
+    .sheet,
+    .site-footer {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    body {
+      font-size: 8.45pt;
+      line-height: 1.3;
+    }
+    .wrap { width: 8.5in; max-width: none; margin: 0; }
+    .masthead {
+      position: absolute;
+      z-index: 2;
+      top: 0.36in;
+      left: 0.55in;
+      right: 0.55in;
+      height: 1.55in;
+      margin: 0;
+    }
+    .eyebrow {
+      font-size: 6.2pt;
+      letter-spacing: 0.16em;
+      margin: 0 0 0.08in;
+    }
+    h1 {
+      font-size: 14.5pt;
+      line-height: 1.12;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.08in;
+      margin: 0 auto 0.08in;
+      max-width: 7.2in;
+    }
+    .subtitle {
+      font-size: 8pt;
+      line-height: 1.25;
+      max-width: 6.4in;
+      margin: 0 auto 0.08in;
+    }
+    .intro {
+      font-size: 7.65pt;
+      line-height: 1.28;
+      max-width: 6.25in;
+      margin: 0 auto 0.08in;
+      text-align: center;
+    }
+    .prepared {
+      font-size: 5.8pt;
+      letter-spacing: 0.12em;
+    }
+    .sheet {
+      width: 8.5in;
+      height: 11in;
+      margin: 0;
+      border-radius: 0;
+      box-shadow: none;
+      overflow: hidden;
+      break-after: page;
+    }
+    .sheet::before { display: none; }
+    .pagenum {
+      top: 0.3in;
+      right: 0.56in;
+      font-size: 6.8pt;
+    }
+    #page-1 {
+      padding: 2.04in 0.54in 0.38in;
+      column-count: 2;
+      column-gap: 0.4in;
+      column-fill: auto;
+    }
+    #page-2 {
+      padding: 0.61in 0.54in 0.72in;
+      column-count: 2;
+      column-gap: 0.4in;
+      column-fill: auto;
+      position: relative;
+      break-after: auto;
+    }
+    #page-2 .slug { margin-top: 0; }
+    .trans {
+      font-size: 6.4pt;
+      margin: 0 0 0.11in;
+    }
+    .trans-out { margin: 0.13in 0 0; }
+    .slug {
+      font-size: 8.2pt;
+      line-height: 1.15;
+      margin: 0 0 0.11in;
+    }
+    .sheet p { margin: 0 0 0.075in; }
+    .rules {
+      border: 0;
+      padding: 0;
+      margin: 0 0 0.11in;
+    }
+    .rules p { margin-bottom: 0.035in; }
+    ol.steps {
+      display: block;
+      margin: 0;
+      padding: 0;
+    }
+    ol.steps > li {
+      padding-left: 0.22in;
+      margin: 0 0 0.105in;
+      break-inside: avoid;
+    }
+    ol.steps > li::before {
+      font-size: 7.8pt;
+      top: 0.01in;
+    }
+    ol.steps > li > p { margin-bottom: 0.055in; }
+    .column-break { break-before: column; }
+    .dialogue {
+      max-width: 3.05in;
+      margin: 0.07in auto 0.09in;
+      break-inside: avoid;
+    }
+    .cue { font-size: 6.1pt; }
+    .sheet .dialogue p.paren {
+      font-size: 5.7pt;
+      margin-bottom: 0.035in;
+    }
+    .lines {
+      font-size: 6.65pt;
+      line-height: 1.35;
+      padding: 0.09in 0.1in;
+    }
+    code {
+      font-size: 0.84em;
+      padding: 0 0.25ch;
+    }
+    .rubric-line {
+      font-size: 6.15pt;
+      line-height: 1.35;
+      padding: 0.075in 0.09in;
+      margin: 0.07in 0 0.08in;
+    }
+    .ready-check,
+    .mode-strip,
+    .recovery {
+      padding: 0.075in 0.09in;
+      margin: 0.07in 0;
+    }
+    .mode-strip {
+      font-size: 6.55pt;
+      line-height: 1.35;
+      margin-bottom: 0.1in;
+    }
+    .expected {
+      font-size: 7.3pt;
+      margin-top: -0.02in;
+    }
+    .aside-label {
+      font-size: 5.8pt;
+      margin-bottom: 0.035in;
+    }
+    .folder-map {
+      padding: 0.08in 0.1in;
+      margin: 0.08in 0 0.1in;
+      overflow: visible;
+      break-inside: avoid;
+    }
+    .fm-row { gap: 0.8ch; padding: 0; line-height: 1.25; }
+    .fm-name { font-size: 6.1pt; }
+    .fm-desc { font-size: 6.15pt; }
+    .section-block { break-inside: avoid; }
+    ul.habits {
+      margin: 0.02in 0 0.08in;
+      padding-left: 0.17in;
+    }
+    ul.habits li { margin-bottom: 0.045in; }
+    .credits {
+      position: absolute;
+      left: 0.54in;
+      right: 0.54in;
+      bottom: 0.28in;
+      margin: 0;
+      padding-top: 0.09in;
+      font-size: 5.7pt;
+    }
+    .site-footer { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="eyebrow">AVS &middot; Screenwriting Team &middot; Field Guide 4 of 6</p>
+    <h1>Stress-Test the Story Before the Pages</h1>
+    <p class="subtitle">Widening premises and outlines while the writer still owns every choice</p>
+    <div class="intro">
+      <p>Page one establishes production truth before alternatives appear. Page two uses that truth to widen, test, research, and record without turning scratch work into screenplay. <span class="convention">Anything set as dialogue is an instruction you can give the agent word for word; adapt names and files to the production.</span></p>
+    </div>
+    <p class="prepared">Prepared for the AVS screenwriting team &middot; July 2026</p>
+  </header>
+
+  <section class="sheet" id="page-1" aria-label="Page one">
+    <span class="pagenum" aria-hidden="true">1.</span>
+    <p class="trans">Fade in:</p>
+    <h2 class="slug">Decide what must remain true</h2>
+
+    <p>Development starts with territory the writer has chosen: the approved premise, audience need, format, teaching objective, and the story promises already in play. The agent can widen that territory and expose consequences; it cannot decide what the production is for or what the story means. Make truth explicit before asking for options. Otherwise a plausible invention can quietly become a premise.</p>
+
+    <div class="rules">
+      <p><strong>Rule 1: The writer starts with the premise and non-negotiables.</strong></p>
+      <p><strong>Rule 2: Facts are sourced; choices are logged.</strong> Never blur a real-world claim with a creative option.</p>
+      <p><strong>Rule 3: Scratch work is labeled and separated from canonical material.</strong></p>
+    </div>
+
+    <ol class="steps">
+      <li>
+        <p><strong>Supply the territory before asking the agent to widen it.</strong> Name what may move and what must survive: a midpoint reversal, reveal, character promise, running time, audience need, or teaching objective. Mark unsettled choices as provisional. A rubric can identify a risk supported by past notes, but it is evidence for judgment, not a veto. The writer may knowingly keep a risky beat.</p>
+      </li>
+
+      <li>
+        <p><strong>Build the story bible from current evidence, not memory alone.</strong> The bible is the production&rsquo;s current truth: characters, chronology, world rules, promises, and locked facts. Start from approved files and make uncertainty visible.</p>
+        <div class="dialogue">
+          <p class="cue">The Writer</p>
+          <p class="paren">(to the agent)</p>
+          <p class="lines">PROPOSE only. Read <code>projects/return-visit/premise.md</code>, <code>projects/return-visit/outline-v3.md</code>, and <code>evidence/return-visit/development-notes.md</code>. Draft <code>projects/return-visit/story-bible.md</code> with locked, provisional, disputed, and unknown facts. Cite every locked fact. Do not invent answers or change sources.</p>
+        </div>
+        <p class="expected"><strong>You should get:</strong> a proposed source of truth with uncertainty visible. <strong>Next:</strong> approve facts and resolve only the unknowns the current stage requires.</p>
+      </li>
+
+      <li>
+        <p><strong>Reconcile the production files before generating.</strong> Compare the approved premise, outline, notes, and proposed bible. A contradiction is a decision for the writer, not a gap for the agent to patch. Resolve it, then update the affected files together so the next session starts from one current truth.</p>
+        <p>Do not flatten disagreement into certainty. If notes or approved materials conflict, preserve both positions, name their sources, and mark the point disputed until the writer resolves it. Unknown is also a valid status: it keeps a guess from becoming continuity. Resolve only what the present decision depends on; that restraint keeps uncertainty visible.</p>
+      </li>
+
+      <li class="column-break">
+        <p><strong>Separate research needs from story decisions.</strong> Open a source log before research begins. Each entry needs the factual claim, the source, access date, confidence or limitation, and where the claim may appear. First identify the work; do not invite an unbounded summary.</p>
+        <div class="dialogue">
+          <p class="cue">The Writer</p>
+          <p class="paren">(to the agent)</p>
+          <p class="lines">ASK only. From <code>projects/return-visit/outline-v3.md</code>, list every external factual claim that could affect teaching accuracy, rights, safety, or credibility. For each, state what source is needed and where the claim appears. Do not research or rewrite yet.</p>
+        </div>
+        <p class="expected"><strong>You should get:</strong> a bounded research list. <strong>Next:</strong> authorize the items worth researching and require direct sources.</p>
+        <div class="dialogue">
+          <p class="cue">The Writer</p>
+          <p class="paren">(to the agent)</p>
+          <p class="lines">PROPOSE only. Create <code>projects/return-visit/source-log.md</code> from the research items I approved. For each, record claim, outline location, source needed, status pending, and owner. Do not research or change the outline.</p>
+        </div>
+        <p class="expected"><strong>You should get:</strong> a finite research queue with no unsupported findings. <strong>Next:</strong> approve the log before research begins.</p>
+      </li>
+
+      <li>
+        <p><strong>Give choices and experiments a durable address.</strong> The decision log records dated writer choices, reasons, rejected options when useful, and downstream files affected. Reference roughs live under <code>scratch/</code>, visibly labeled, and never enter the canonical screenplay. Chat is deliberation, not the source of truth.</p>
+        <div class="folder-map">
+          <p class="aside-label">The production at a glance</p>
+          <div class="fm-row"><span class="fm-name">projects/[production]/</span></div>
+          <div class="fm-row"><span class="fm-name"><span class="tree">├─ </span>outline-v3.md</span><span class="fm-desc">current approved structure</span></div>
+          <div class="fm-row"><span class="fm-name"><span class="tree">├─ </span>story-bible.md</span><span class="fm-desc">production truth + uncertainty</span></div>
+          <div class="fm-row"><span class="fm-name"><span class="tree">├─ </span>decision-log.md</span><span class="fm-desc">writer choices + consequences</span></div>
+          <div class="fm-row"><span class="fm-name"><span class="tree">├─ </span>source-log.md</span><span class="fm-desc">claims + traceable sources</span></div>
+          <div class="fm-row"><span class="fm-name"><span class="tree">└─ </span>scratch/reference-roughs/</span><span class="fm-desc">comparisons, never canonical</span></div>
+        </div>
+        <p class="rubric-line"><strong>DECISION 014 &middot; Move reveal to scene 7</strong><br>Why: preserve the teaser question<br>Keeps: midpoint reversal<br>Updates: outline &middot; story bible &middot; episode 4 setup<br>Owner: writer &middot; 2026-07-10</p>
+      </li>
+
+    </ol>
+
+    <div class="ready-check">
+      <p class="aside-label">Ready when</p>
+      <p>The writer can name what is locked, what is undecided, which facts require sources, and exactly where an accepted choice will be recorded.</p>
+    </div>
+
+    <p class="trans trans-out">Cut to:</p>
+  </section>
+
+  <section class="sheet" id="page-2" aria-label="Page two">
+    <span class="pagenum" aria-hidden="true">2.</span>
+    <h2 class="slug">Alternatives are useful only when they preserve the story</h2>
+
+    <p>The working cycle is simple: widen, test, choose, record. Begin from writer-supplied territory, name the constraints, and require observable concerns: specific beats, cited criteria, and downstream consequences. The agent may show where evidence suggests a risk; the writer decides whether that risk is a flaw, a tradeoff, or the point.</p>
+
+    <div class="mode-strip">
+      <p><strong>ASK</strong> — analyze or research &middot; <strong>PROPOSE</strong> — bounded alternatives or file previews &middot; <strong>APPLY</strong> — record only a writer-approved decision &middot; canonical pages stay untouched</p>
+    </div>
+
+    <div class="section-block">
+      <p><span class="runin">Run the truth check before asking for options.</span></p>
+      <div class="dialogue">
+        <p class="cue">The Writer</p>
+        <p class="paren">(to the agent)</p>
+        <p class="lines">ASK only. Compare the outline, story bible, and source log under <code>projects/return-visit/</code>. List contradictions, unsupported locked facts, and approved facts missing their downstream source. Cite each filename. Do not fix or edit anything.</p>
+      </div>
+      <p class="expected"><strong>You should get:</strong> a cited exception list, not silent reconciliation. <strong>Next:</strong> resolve only the decisions the current stage requires.</p>
+    </div>
+
+    <div class="section-block">
+      <p><span class="runin">Stress-test the outline, not the writer&rsquo;s authority.</span> Preserve the fixed story while comparing routes through it. Ask for a small number of options and the tradeoff in each; abundance without constraints is noise.</p>
+      <div class="dialogue">
+        <p class="cue">The Writer</p>
+        <p class="paren">(to the agent)</p>
+        <p class="lines">PROPOSE only. Read <code>projects/return-visit/outline-v3.md</code> against <code>rubrics/committee.md</code>. Name three weak act-two beats, why evidence suggests concern, and two alternatives per beat that keep the midpoint and teaching objective. Cite rubric and source note. Change nothing.</p>
+      </div>
+      <p class="expected"><strong>You should get:</strong> bounded alternatives tied to specific risks. <strong>Next:</strong> choose, combine, reject, or consciously accept each risk.</p>
+    </div>
+
+    <div class="section-block">
+      <p><span class="runin">Expose the cost before moving a beat.</span> Continuity is a source-of-truth problem. Check who knows what, when setups pay off, and which later beats depend on the proposed move before inventing a patch.</p>
+      <div class="dialogue">
+        <p class="cue">The Writer</p>
+        <p class="paren">(to the agent)</p>
+        <p class="lines">ASK only. If the reveal moves from scene 4 to scene 7, compare <code>outline-v3.md</code>, <code>story-bible.md</code>, and <code>decision-log.md</code> under <code>projects/return-visit/</code>. List every setup, knowledge state, and later beat affected. Do not propose fixes.</p>
+      </div>
+      <p class="expected"><strong>You should get:</strong> a dependency map, not a rewrite. <strong>Next:</strong> decide whether the move is worth its downstream cost.</p>
+    </div>
+
+    <div class="section-block">
+      <p><span class="runin">Research claims that can survive review.</span> Prefer primary or AVS-approved sources. A generated summary is a lead, not evidence; record the exact support, limitations, and conflicts so another person can check the claim independently.</p>
+      <div class="dialogue">
+        <p class="cue">The Writer</p>
+        <p class="paren">(to the agent)</p>
+        <p class="lines">ASK only. Research approved items in <code>projects/return-visit/source-log.md</code>. Prefer primary or AVS-approved sources; record publication or URL, date, supported claim, limitations, and outline location. Flag conflicts and stop on anything you cannot verify.</p>
+      </div>
+      <p class="expected"><strong>You should get:</strong> claims that can be checked independently. <strong>Next:</strong> decide what belongs in the story and update the source log before the outline.</p>
+    </div>
+
+    <div class="section-block">
+      <p><span class="runin">Use roughs as comparisons, never pages.</span> A reference rough can make rhythm or structure visible, but it must remain outside the script and carry its status in the file itself.</p>
+      <div class="dialogue">
+        <p class="cue">The Writer</p>
+        <p class="paren">(to the agent)</p>
+        <p class="lines">PROPOSE only. Rough two teaser structures that preserve the reveal and two-page limit. Save them under <code>projects/return-visit/scratch/reference-roughs/</code> with &ldquo;REFERENCE &mdash; NOT CANONICAL&rdquo; at the top. Do not edit the outline or script.</p>
+      </div>
+      <p class="expected"><strong>You should get:</strong> comparable structures outside the canonical work. <strong>Next:</strong> write the chosen version yourself and log the structural decision.</p>
+    </div>
+
+    <div class="section-block">
+      <div class="dialogue">
+        <p class="cue">The Writer</p>
+        <p class="paren">(to the agent)</p>
+        <p class="lines">PROPOSE only. For the writer-approved move to scene 7, draft Decision 014 in <code>projects/return-visit/decision-log.md</code> and exact diffs for <code>outline-v3.md</code>, <code>story-bible.md</code>, and <code>episode-4-setup.md</code>. Preserve the midpoint and every other beat. Change nothing.</p>
+      </div>
+      <p class="expected"><strong>You should get:</strong> one decision entry and bounded downstream diffs, with no file edits. <strong>Next:</strong> approve and apply them one file at a time.</p>
+    </div>
+
+    <div class="section-block">
+      <p><span class="runin">Habits that compound.</span></p>
+      <ul class="habits">
+        <li>Begin with non-negotiables; ask for options and their tradeoffs.</li>
+        <li>Cite the rubric for story risk; cite sources for real-world claims.</li>
+        <li>Update the bible and decision log in the same session.</li>
+        <li>Archive or delete misleading scratch before it can masquerade as pages.</li>
+      </ul>
+    </div>
+
+    <div class="recovery">
+      <p class="aside-label">When the boundary fails</p>
+      <p>If the agent invents a fact, loses a locked constraint, or writes into a canonical file: stop; inspect the source and diff; restore the approved snapshot if needed; identify the failed boundary; then rerun in <strong>ASK</strong> or <strong>PROPOSE</strong>.</p>
+    </div>
+
+    <p><span class="runin">Proof of done.</span> Cited risks are addressed or consciously accepted; choices appear in the decision log; continuity and factual claims trace to sources; no reference rough appears in the script.</p>
+
+    <p><span class="runin">Guardrail.</span> The agent widens and exposes consequences. The writer decides what the story means, which risk is worth taking, and every word that becomes canonical screenplay.</p>
+
+    <p class="trans trans-out">Fade out.</p>
+
+    <div class="credits">
+      <span>AVS &middot; Audio Video Services</span>
+      <span>Development &middot; Guide 4 of 6</span>
+      <span>Agentic Screenwriting Field Guide &middot; 2 pp.</span>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>Examples: Claude Fable 5 through Claude Code and ChatGPT 5.6 Sol through agent mode &middot; tool behavior changes, so verify source access and review every file change</p>
+  </footer>
+
+</div>
+</body>
+</html>

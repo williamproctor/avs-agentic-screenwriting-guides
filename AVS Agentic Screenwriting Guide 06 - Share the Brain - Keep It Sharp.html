@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Share the Brain; Keep It Sharp — AVS Agentic Screenwriting Field Guide 6</title>
+<style>
+  :root {
+    --site-bg: #E8E1CF;
+    --paper: #F7F3EA;
+    --ink: #232019;
+    --ink-soft: #57503E;
+    --blue: #2D5DA8;
+    --pink: #A94F60;
+    --rule: #D9D1BC;
+    --dialogue-bg: rgba(45, 93, 168, 0.07);
+    --card-bg: #FCF9F1;
+    --code-bg: rgba(45, 93, 168, 0.09);
+    --shadow: 0 1px 2px rgba(46, 39, 24, 0.10), 0 8px 28px rgba(46, 39, 24, 0.13);
+    --mono: "Courier Prime", "Courier New", Courier, monospace;
+    --serif: Charter, "Iowan Old Style", Georgia, "Times New Roman", serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --site-bg: #12100B;
+      --paper: #201D15;
+      --ink: #E9E3D2;
+      --ink-soft: #ACA289;
+      --blue: #88AEE5;
+      --pink: #D6919D;
+      --rule: #3C3627;
+      --dialogue-bg: rgba(136, 174, 229, 0.09);
+      --card-bg: #272317;
+      --code-bg: rgba(136, 174, 229, 0.13);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 28px rgba(0, 0, 0, 0.45);
+    }
+  }
+  :root[data-theme="dark"] {
+    --site-bg: #12100B;
+    --paper: #201D15;
+    --ink: #E9E3D2;
+    --ink-soft: #ACA289;
+    --blue: #88AEE5;
+    --pink: #D6919D;
+    --rule: #3C3627;
+    --dialogue-bg: rgba(136, 174, 229, 0.09);
+    --card-bg: #272317;
+    --code-bg: rgba(136, 174, 229, 0.13);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 28px rgba(0, 0, 0, 0.45);
+  }
+  :root[data-theme="light"] {
+    --site-bg: #E8E1CF;
+    --paper: #F7F3EA;
+    --ink: #232019;
+    --ink-soft: #57503E;
+    --blue: #2D5DA8;
+    --pink: #A94F60;
+    --rule: #D9D1BC;
+    --dialogue-bg: rgba(45, 93, 168, 0.07);
+    --card-bg: #FCF9F1;
+    --code-bg: rgba(45, 93, 168, 0.09);
+    --shadow: 0 1px 2px rgba(46, 39, 24, 0.10), 0 8px 28px rgba(46, 39, 24, 0.13);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--site-bg);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 1.03rem;
+    line-height: 1.62;
+    padding: clamp(1.2rem, 4vw, 3.5rem) 1rem 4rem;
+  }
+  .wrap { max-width: 47rem; margin: 0 auto; }
+
+  a { color: var(--blue); }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  code {
+    font-family: var(--mono);
+    font-size: 0.86em;
+    background: var(--code-bg);
+    padding: 0.05em 0.35ch;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  strong { font-weight: 700; }
+
+  .masthead { text-align: center; margin-bottom: clamp(2rem, 5vw, 3.2rem); }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin: 0 0 1.3rem;
+  }
+  h1 {
+    font-family: var(--mono);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: clamp(1.35rem, 4.2vw, 2.05rem);
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.32em;
+    margin: 0 auto 1.2rem;
+    max-width: 34ch;
+    text-wrap: balance;
+  }
+  .subtitle {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 1.06rem;
+    max-width: 38rem;
+    margin: 0 auto 1.5rem;
+    text-wrap: balance;
+  }
+  .intro {
+    max-width: 38rem;
+    margin: 0 auto 1.4rem;
+    text-align: left;
+  }
+  .intro .convention { font-style: italic; color: var(--ink-soft); }
+  .prepared {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  .sheet {
+    position: relative;
+    background: var(--paper);
+    border-radius: 2px;
+    box-shadow: var(--shadow);
+    padding: clamp(1.6rem, 5vw, 3.1rem) clamp(1.3rem, 5.5vw, 3.4rem) clamp(1.6rem, 5vw, 2.6rem) clamp(2.2rem, 7vw, 4rem);
+    margin: 0 0 2.4rem;
+  }
+  .sheet::before {
+    content: "";
+    position: absolute;
+    left: 0.85rem;
+    top: 0;
+    bottom: 0;
+    width: 18px;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle 7px at 9px 12%, var(--site-bg) 6px, transparent 7px),
+      radial-gradient(circle 7px at 9px 50%, var(--site-bg) 6px, transparent 7px),
+      radial-gradient(circle 7px at 9px 88%, var(--site-bg) 6px, transparent 7px);
+  }
+  .pagenum {
+    position: absolute;
+    top: 1.15rem;
+    right: clamp(1.3rem, 5.5vw, 3.4rem);
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+  .trans {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    margin: 0 0 1.6rem;
+  }
+  .trans-out { text-align: right; margin: 2rem 0 0; }
+  .slug {
+    font-family: var(--mono);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin: 0 0 1.1rem;
+  }
+  .sheet p { margin: 0 0 1rem; }
+  .rules {
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 1.4rem;
+    padding: 0.8rem 0;
+  }
+  .rules p { margin-bottom: 0.45rem; }
+  .rules p:last-child { margin-bottom: 0; }
+
+  ol.steps {
+    list-style: none;
+    counter-reset: step;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+  ol.steps > li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 2.3rem;
+  }
+  ol.steps > li::before {
+    content: counter(step) ".";
+    position: absolute;
+    left: 0;
+    top: 0.05em;
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--blue);
+  }
+  ol.steps > li > p { margin-bottom: 0.7rem; }
+  ol.steps > li > :last-child { margin-bottom: 0; }
+
+  .dialogue { max-width: 30rem; margin: 1.25rem auto; }
+  .sheet .dialogue p { margin: 0; }
+  .cue {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-align: center;
+    margin: 0;
+  }
+  .sheet .dialogue p.paren {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    text-align: center;
+    margin: 0 0 0.4rem;
+  }
+  .lines {
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    background: var(--dialogue-bg);
+    padding: 0.85rem 1.05rem;
+    border-radius: 2px;
+    margin: 0;
+  }
+
+  .rubric-line,
+  .ready-check,
+  .mode-strip,
+  .recovery {
+    border: 1px solid var(--rule);
+    background: var(--card-bg);
+    padding: 0.75rem 0.95rem;
+    border-radius: 2px;
+  }
+  .rubric-line {
+    font-family: var(--mono);
+    font-size: 0.84rem;
+    line-height: 1.55;
+    margin: 0.9rem 0 0;
+  }
+  .rubric-line .flag { color: var(--pink); font-weight: 700; letter-spacing: 0.05em; }
+  .ready-check { margin: 0.8rem 0 0; }
+  .ready-check p:last-child,
+  .mode-strip p:last-child,
+  .recovery p:last-child { margin-bottom: 0; }
+  .mode-strip {
+    font-family: var(--mono);
+    font-size: 0.84rem;
+    line-height: 1.55;
+    margin: 0 0 1.2rem;
+  }
+  .mode-strip strong { color: var(--blue); letter-spacing: 0.04em; }
+  .recovery { margin: 1rem 0; }
+  .expected {
+    color: var(--ink-soft);
+    font-style: italic;
+    font-size: 0.93em;
+    margin-top: -0.25rem;
+  }
+  .aside-label {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 0 0 0.55rem;
+  }
+  .folder-map {
+    border: 1px solid var(--rule);
+    background: var(--card-bg);
+    border-radius: 2px;
+    padding: 1rem 1.15rem;
+    margin: 1.2rem 0;
+    overflow-x: auto;
+  }
+  .fm-row { display: flex; gap: 1.5ch; align-items: baseline; padding: 0.1rem 0; }
+  .fm-name {
+    font-family: var(--mono);
+    font-size: 0.84rem;
+    font-weight: 700;
+    white-space: pre;
+    flex-shrink: 0;
+  }
+  .fm-name .tree { color: var(--ink-soft); font-weight: 400; }
+  .fm-desc { font-size: 0.86rem; color: var(--ink-soft); font-style: italic; }
+
+  .runin { font-weight: 700; }
+  .section-block { break-inside: avoid; }
+  ul.habits { margin: 0.2rem 0 1rem; padding-left: 1.15rem; }
+  ul.habits li { margin-bottom: 0.5rem; }
+  ul.habits li::marker { color: var(--blue); }
+
+  .credits {
+    margin-top: 2.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .site-footer {
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    letter-spacing: 0.06em;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .masthead, .sheet, .site-footer {
+      animation: fadein 0.9s ease-out both;
+    }
+    .sheet#page-1 { animation-delay: 0.15s; }
+    .sheet#page-2 { animation-delay: 0.3s; }
+    .site-footer { animation-delay: 0.4s; }
+    @keyframes fadein {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: none; }
+    }
+  }
+  @media (max-width: 540px) {
+    .sheet::before { display: none; }
+    .sheet { padding-left: 1.3rem; }
+    .fm-row { flex-wrap: wrap; gap: 0.2ch 1.5ch; }
+  }
+
+  @page { size: Letter; margin: 0; }
+  @media print {
+    :root,
+    :root[data-theme="dark"],
+    :root[data-theme="light"] {
+      --site-bg: #F7F3EA;
+      --paper: #F7F3EA;
+      --ink: #232019;
+      --ink-soft: #6C6451;
+      --blue: #2D5DA8;
+      --pink: #A94F60;
+      --rule: #D9D1BC;
+      --dialogue-bg: #E9EDF2;
+      --card-bg: #FCF9F1;
+      --code-bg: #ECEAE2;
+    }
+    html,
+    body {
+      width: 8.5in;
+      margin: 0;
+      padding: 0;
+      background: var(--paper) !important;
+      color: var(--ink) !important;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+    .masthead,
+    .sheet,
+    .site-footer {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    body {
+      font-size: 8.45pt;
+      line-height: 1.3;
+    }
+    .wrap { width: 8.5in; max-width: none; margin: 0; }
+    .masthead {
+      position: absolute;
+      z-index: 2;
+      top: 0.36in;
+      left: 0.55in;
+      right: 0.55in;
+      height: 1.55in;
+      margin: 0;
+    }
+    .eyebrow {
+      font-size: 6.2pt;
+      letter-spacing: 0.16em;
+      margin: 0 0 0.08in;
+    }
+    h1 {
+      font-size: 14.5pt;
+      line-height: 1.12;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.08in;
+      margin: 0 auto 0.08in;
+      max-width: 7.2in;
+    }
+    .subtitle {
+      font-size: 8pt;
+      line-height: 1.25;
+      max-width: 6.4in;
+      margin: 0 auto 0.08in;
+    }
+    .intro {
+      font-size: 7.65pt;
+      line-height: 1.28;
+      max-width: 6.25in;
+      margin: 0 auto 0.08in;
+      text-align: center;
+    }
+    .prepared {
+      font-size: 5.8pt;
+      letter-spacing: 0.12em;
+    }
+    .sheet {
+      width: 8.5in;
+      height: 11in;
+      margin: 0;
+      border-radius: 0;
+      box-shadow: none;
+      overflow: hidden;
+      break-after: page;
+    }
+    .sheet::before { display: none; }
+    .pagenum {
+      top: 0.3in;
+      right: 0.56in;
+      font-size: 6.8pt;
+    }
+    #page-1 {
+      padding: 2.04in 0.54in 0.38in;
+      column-count: 2;
+      column-gap: 0.4in;
+      column-fill: auto;
+    }
+    #page-2 {
+      padding: 0.61in 0.54in 0.72in;
+      column-count: 2;
+      column-gap: 0.4in;
+      column-fill: auto;
+      position: relative;
+      break-after: auto;
+    }
+    #page-2 .slug { margin-top: 0; }
+    .trans {
+      font-size: 6.4pt;
+      margin: 0 0 0.11in;
+    }
+    .trans-out { margin: 0.13in 0 0; }
+    .slug {
+      font-size: 8.2pt;
+      line-height: 1.15;
+      margin: 0 0 0.11in;
+    }
+    .sheet p { margin: 0 0 0.075in; }
+    .rules {
+      border: 0;
+      padding: 0;
+      margin: 0 0 0.11in;
+    }
+    .rules p { margin-bottom: 0.035in; }
+    ol.steps {
+      display: block;
+      margin: 0;
+      padding: 0;
+    }
+    ol.steps > li {
+      padding-left: 0.22in;
+      margin: 0 0 0.105in;
+      break-inside: avoid;
+    }
+    ol.steps > li::before {
+      font-size: 7.8pt;
+      top: 0.01in;
+    }
+    ol.steps > li > p { margin-bottom: 0.055in; }
+    .column-break { break-before: column; }
+    .dialogue {
+      max-width: 3.05in;
+      margin: 0.07in auto 0.09in;
+      break-inside: avoid;
+    }
+    .cue { font-size: 6.1pt; }
+    .sheet .dialogue p.paren {
+      font-size: 5.7pt;
+      margin-bottom: 0.035in;
+    }
+    .lines {
+      font-size: 6.65pt;
+      line-height: 1.35;
+      padding: 0.09in 0.1in;
+    }
+    code {
+      font-size: 0.84em;
+      padding: 0 0.25ch;
+    }
+    .rubric-line {
+      font-size: 6.15pt;
+      line-height: 1.35;
+      padding: 0.075in 0.09in;
+      margin: 0.07in 0 0.08in;
+    }
+    .ready-check,
+    .mode-strip,
+    .recovery {
+      padding: 0.075in 0.09in;
+      margin: 0.07in 0;
+    }
+    .mode-strip {
+      font-size: 6.55pt;
+      line-height: 1.35;
+      margin-bottom: 0.1in;
+    }
+    .expected {
+      font-size: 7.3pt;
+      margin-top: -0.02in;
+    }
+    .aside-label {
+      font-size: 5.8pt;
+      margin-bottom: 0.035in;
+    }
+    .folder-map {
+      padding: 0.08in 0.1in;
+      margin: 0.08in 0 0.1in;
+      overflow: visible;
+      break-inside: avoid;
+    }
+    .fm-row { gap: 0.8ch; padding: 0; line-height: 1.25; }
+    .fm-name { font-size: 6.1pt; }
+    .fm-desc { font-size: 6.15pt; }
+    .section-block { break-inside: avoid; }
+    ul.habits {
+      margin: 0.02in 0 0.08in;
+      padding-left: 0.17in;
+    }
+    ul.habits li { margin-bottom: 0.045in; }
+    .credits {
+      position: absolute;
+      left: 0.54in;
+      right: 0.54in;
+      bottom: 0.28in;
+      margin: 0;
+      padding-top: 0.09in;
+      font-size: 5.7pt;
+    }
+    .site-footer { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="eyebrow">AVS &middot; Screenwriting Team &middot; Field Guide 6 of 6</p>
+    <h1>Share the Brain; Keep It Sharp</h1>
+    <p class="subtitle">Shared inheritance, deliberate pruning, and the habits that keep craft sharp</p>
+    <div class="intro">
+      <p>A Team Brain becomes useful to a team only when its authority, evidence, and permissions remain clear. Page one separates contribution from adoption. Page two keeps inherited context concise without erasing its ground truth. <span class="convention">Anything set as dialogue is an instruction you can give the agent word for word; adapt names and files to the production.</span></p>
+    </div>
+    <p class="prepared">Prepared for the AVS screenwriting team &middot; July 2026</p>
+  </header>
+
+  <section class="sheet" id="page-1" aria-label="Page one">
+    <span class="pagenum" aria-hidden="true">1.</span>
+    <p class="trans">Fade in:</p>
+    <h2 class="slug">Deposit widely; adopt deliberately</h2>
+
+    <p>A shared memory should accept evidence from the people doing the work without turning every contribution into policy. Contributors deposit drafts, notes, outcomes, and proposals; one accountable curator adopts shared guidance. The curator does not own the truth. The role owns the decision trail — what changed, why, who approved it, and how the team can restore the prior state. Paths in this guide begin at <code>AVS-Team-Brain/</code>.</p>
+
+    <div class="rules">
+      <p><strong>Rule 1: Everyone may contribute evidence; the curator alone adopts guidance.</strong></p>
+      <p><strong>Rule 2: Raw evidence is append-only.</strong> Corrections become new records, never silent rewrites.</p>
+      <p><strong>Rule 3: Access follows role and production need.</strong> A shared location is not permission.</p>
+    </div>
+
+    <ol class="steps">
+      <li>
+        <p><strong>Choose one approved home with history.</strong> Put the Team Brain in an AVS-approved shared location that records versions. Name one authoritative copy; do not let private mirrors quietly become competing standards. Version history supports restoration, but it does not replace backups, retention policy, or an access review.</p>
+      </li>
+
+      <li>
+        <p><strong>Give each action an owner.</strong> A contributor may deposit evidence and propose a change. The curator reviews, adopts, records, and restores. An approver supplies required human sign-off. A reader may consult current material without changing it. Draft that responsibility map before granting write access:</p>
+        <div class="dialogue">
+          <p class="cue">The Curator</p>
+          <p class="paren">(to the agent)</p>
+          <p class="lines">PROPOSE only. Draft <code>GOVERNANCE.md</code> from the current working agreement. Define who may deposit evidence, propose derived changes, adopt them, grant production access, and restore an approved snapshot. Preserve AVS policy language and flag unanswered ownership questions. Change nothing else.</p>
+        </div>
+        <p class="expected"><strong>You should get:</strong> a short responsibility map with unresolved choices visible. <strong>Next:</strong> have the accountable lead assign names or roles.</p>
+      </li>
+
+      <li>
+        <p><strong>Make permission explicit and reviewable.</strong> Record who can reach shared evidence and each production area, why they need it, and who grants or removes access. Review the list when a person, client, production, or role changes. Tool access never enlarges contractual permission; AVS, client, contract, guild, union, and vendor rules remain authoritative.</p>
+      </li>
+
+      <li class="column-break">
+        <p><strong>Require a proposal, citations, and a diff.</strong> A derived-document change should name the exact source notes, show contrary examples, identify the current version, and display the changed lines. The agent may test sufficiency; it may not approve itself:</p>
+        <div class="dialogue">
+          <p class="cue">The Curator</p>
+          <p class="paren">(to the agent)</p>
+          <p class="lines">ASK only. Review <code>proposals/2026-07-10-pacing-line.md</code> against its cited notes, contrary examples, <code>rubrics/committee.md</code>, current shared-context version, and access rules. State whether it is ready for curator review. Do not adopt or edit anything.</p>
+        </div>
+        <p class="expected"><strong>You should get:</strong> an evidence and permission check, not approval. <strong>Next:</strong> the curator adopts, revises, defers, or rejects the proposal.</p>
+      </li>
+
+      <li>
+        <p><strong>Record adoption as a reversible decision.</strong> The curator dates each adopted change, cites its evidence, names the approver, and labels an approved snapshot. Recent evidence may outweigh older evidence, but recency is not automatic truth; retain contrary examples and explain the judgment.</p>
+        <p class="rubric-line"><span class="flag">2026-07-10</span> &middot; rubric pacing line softened<br>Evidence: three false alarms &middot; one contrary approval<br>Approved by: curator<br>Snapshot: team-brain-2026-07-10</p>
+        <div class="folder-map">
+          <p class="aside-label">The stewardship layer</p>
+          <div class="fm-row"><span class="fm-name">AVS-Team-Brain/</span></div>
+          <div class="fm-row"><span class="fm-name"><span class="tree">├─ </span>GOVERNANCE.md</span><span class="fm-desc">roles, authority, access, restoration</span></div>
+          <div class="fm-row"><span class="fm-name"><span class="tree">├─ </span>CHANGELOG.md</span><span class="fm-desc">adopted changes, evidence, owner</span></div>
+          <div class="fm-row"><span class="fm-name"><span class="tree">├─ </span>proposals/</span><span class="fm-desc">cited changes awaiting curator decision</span></div>
+          <div class="fm-row"><span class="fm-name"><span class="tree">├─ </span>archive/</span><span class="fm-desc">retired derived files, intact</span></div>
+          <div class="fm-row"><span class="fm-name"><span class="tree">├─ </span>workflows/condense.md</span><span class="fm-desc">bounded pruning procedure</span></div>
+          <div class="fm-row"><span class="fm-name"><span class="tree">└─ </span>onboarding/first-week-check.md</span><span class="fm-desc">past-draft calibration</span></div>
+        </div>
+        <div class="dialogue">
+          <p class="cue">The Curator</p>
+          <p class="paren">(to the agent)</p>
+          <p class="lines">PROPOSE only. Draft one <code>CHANGELOG.md</code> entry for the approved pacing proposal. Include source notes, contrary evidence, approver, adopted diff, and snapshot name. Do not append it until I confirm the entry.</p>
+        </div>
+        <p class="expected"><strong>You should get:</strong> one reversible adoption record. <strong>Next:</strong> verify it against the approved diff, append it, and save the snapshot.</p>
+      </li>
+
+      <li>
+        <p><strong>Prove the handoff works.</strong> Authority is clear only when someone other than the founder can find the current file, name its curator and version, explain who may change it, and restore the last approved state.</p>
+        <div class="ready-check">
+          <p class="aside-label">Ready when</p>
+          <p>Two contributors can deposit evidence without adopting guidance, and the curator can review, record, and reverse one proposed change.</p>
+        </div>
+      </li>
+    </ol>
+
+    <p class="trans trans-out">Cut to:</p>
+  </section>
+
+  <section class="sheet" id="page-2" aria-label="Page two">
+    <span class="pagenum" aria-hidden="true">2.</span>
+    <h2 class="slug">Prune the derived context; preserve the ground truth</h2>
+
+    <p>A Team Brain grows by accumulation and stays useful by selection. Raw drafts and notes are the ground truth: preserve them unchanged. Briefs, rubrics, standards, and workflows are derived context: they must earn their size by helping people make better decisions. Shorten them deliberately, retire them reversibly, and never confuse tidiness with truth.</p>
+
+    <div class="mode-strip">
+      <p><strong>FILE CLASSES:</strong> evidence — append only &middot; derived context — propose, review, adopt &middot; archive — retire intact</p>
+    </div>
+
+    <div class="section-block">
+      <p><span class="runin">Condense inside a hard boundary.</span> The workflow may merge repeated guidance, shorten wording without changing meaning, clarify a conflict, or propose retirement of superseded files in <code>team-brief.md</code>, <code>rubrics/</code>, <code>standards/</code>, and <code>workflows/</code>. It may never rewrite, summarize in place, or delete <code>evidence/</code>. Every proposal keeps provenance and a path back.</p>
+      <div class="dialogue">
+        <p class="cue">The Curator</p>
+        <p class="paren">(to the agent)</p>
+        <p class="lines">PROPOSE only. Draft <code>workflows/condense.md</code> using Guide 3&rsquo;s anatomy. Name allowed inputs and actions, protect <code>evidence/</code>, require cited diffs and curator approval, archive retirements intact, and stop on missing provenance. Show the workflow; change nothing else.</p>
+      </div>
+      <p class="expected"><strong>You should get:</strong> a one-page pruning procedure with a hard evidence boundary. <strong>Next:</strong> fresh-session test and approve it before condensing.</p>
+      <div class="dialogue">
+        <p class="cue">The Curator</p>
+        <p class="paren">(to the agent)</p>
+        <p class="lines">PROPOSE only. Run <code>workflows/condense.md</code> on <code>team-brief.md</code>, <code>rubrics/</code>, <code>standards/</code>, and <code>workflows/</code>. Leave <code>evidence/</code> untouched. Cite support, contrary evidence, and <code>archive/</code> destination. Show diffs; change nothing until curator approval.</p>
+      </div>
+      <p class="expected"><strong>You should get:</strong> a finite list of reversible proposals. <strong>Next:</strong> approve item by item, archive intact, and repeat page one&rsquo;s <code>CHANGELOG.md</code> entry step for every adoption.</p>
+    </div>
+
+    <div class="section-block">
+      <p><span class="runin">Onboard through known outcomes.</span> A new writer should understand why the system reaches a judgment, not memorize its prompt language. Use an already-reviewed draft as a safe calibration exercise before granting write access:</p>
+      <div class="dialogue">
+        <p class="cue">The Curator</p>
+        <p class="paren">(to the agent)</p>
+        <p class="lines">ASK only. Guide the new writer through <code>team-brief.md</code>, <code>rubrics/committee.md</code>, and two exemplars. Run <code>workflows/self-coverage.md</code> on <code>exemplars/return-visit/approved-draft-2.pdf</code>; compare with <code>evidence/return-visit/draft-2-notes.md</code>; save the exercise as <code>onboarding/first-week-check.md</code>. Change no source.</p>
+      </div>
+      <p class="expected"><strong>You should get:</strong> a calibration exercise grounded in known outcomes. <strong>Next:</strong> discuss differences with a human before granting write access.</p>
+    </div>
+
+    <div class="section-block column-break">
+      <p><span class="runin">Watch for quiet failure in a mature system.</span></p>
+      <ul class="habits">
+        <li><strong>Overfitting:</strong> every idea begins to resemble the rubric. Keep one deliberately unconstrained option in development, then judge it afterward.</li>
+        <li><strong>Sycophancy:</strong> the agent agrees with the person typing. Instruct it to expose weak reasoning, present contrary evidence, and allow the conclusion &ldquo;nothing material.&rdquo;</li>
+        <li><strong>Staleness:</strong> recent notes and the rubric diverge. Ask whether the evidence, production context, reviewer behavior, or tool changed before updating the standard.</li>
+        <li><strong>Craft atrophy:</strong> pages arrive faster while the writer practices less. The writer makes the first canonical pass; the system supports judgment rather than replacing it.</li>
+      </ul>
+    </div>
+
+    <div class="section-block">
+      <p><span class="runin">Diagnose drift before editing the rule.</span> A mismatch is evidence of a question, not proof that the newest note should win:</p>
+      <div class="dialogue">
+        <p class="cue">The Curator</p>
+        <p class="paren">(to the agent)</p>
+        <p class="lines">ASK only. Compare the last three rounds in <code>evidence/return-visit/</code> with <code>rubrics/committee.md</code> and the saved baseline in <code>onboarding/first-week-check.md</code>. Separate committee drift, production differences, and tool change. Cite every claim. Do not update the rubric.</p>
+      </div>
+      <p class="expected"><strong>You should get:</strong> competing explanations, not a rushed rewrite. <strong>Next:</strong> investigate the likeliest cause and let the curator decide.</p>
+    </div>
+
+    <div class="section-block">
+      <p><span class="runin">Habits that compound.</span></p>
+      <ul class="habits">
+        <li>Schedule stewardship when evidence volume or contradiction warrants it, not by arbitrary monthly ritual.</li>
+        <li>Keep <code>team-brief.md</code> short enough that writers actually read it.</li>
+        <li>Review access whenever people, roles, clients, or productions change.</li>
+        <li>Rotate the curator deliberately, with an approved snapshot and documented handoff.</li>
+        <li>Preserve dissent, contrary examples, and room for first-pass experimentation.</li>
+        <li>Audit whether the system strengthens the writer&rsquo;s judgment, not merely throughput.</li>
+      </ul>
+    </div>
+
+    <div class="recovery">
+      <p class="aside-label">When stewardship fails</p>
+      <p>If an unauthorized change lands, raw evidence is altered, or condensing removes provenance, stop access. Restore the last approved snapshot, preserve the incident record, determine what escaped the boundary, and repair governance before normal use resumes.</p>
+    </div>
+
+    <p><span class="runin">Final guardrail.</span> The Team Brain is shared memory, not shared authorship. It serves the people accountable for the work. AVS policy and human approval govern access and release; the writer&rsquo;s craft, voice, credit, and responsibility remain irreducible. Nothing leaves the building without human approval.</p>
+
+    <div class="ready-check">
+      <p class="aside-label">Proof of done</p>
+      <p>Contributors can deposit without adopting; the curator can approve, archive, record, and restore; a condense leaves raw evidence intact; and a new writer completes the past-draft exercise before receiving write access.</p>
+    </div>
+
+    <p class="trans trans-out">Fade out.</p>
+
+    <div class="credits">
+      <span>AVS &middot; Audio Video Services</span>
+      <span>Stewardship &middot; Guide 6 of 6</span>
+      <span>Agentic Screenwriting Field Guide &middot; 2 pp.</span>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>Shared context changes with people, productions, evidence, and tools &middot; verify authority, permissions, provenance, and the current version before every handoff</p>
+  </footer>
+
+</div>
+</body>
+</html>

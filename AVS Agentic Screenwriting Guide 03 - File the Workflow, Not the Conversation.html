@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File the Workflow, Not the Conversation</title>
+<style>
+  :root {
+    --site-bg: #E8E1CF;
+    --paper: #F7F3EA;
+    --ink: #232019;
+    --ink-soft: #57503E;
+    --blue: #2D5DA8;
+    --pink: #A94F60;
+    --rule: #D9D1BC;
+    --dialogue-bg: rgba(45, 93, 168, 0.07);
+    --card-bg: #FCF9F1;
+    --code-bg: rgba(45, 93, 168, 0.09);
+    --shadow: 0 1px 2px rgba(46, 39, 24, 0.10), 0 8px 28px rgba(46, 39, 24, 0.13);
+    --mono: "Courier Prime", "Courier New", Courier, monospace;
+    --serif: Charter, "Iowan Old Style", Georgia, "Times New Roman", serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --site-bg: #12100B;
+      --paper: #201D15;
+      --ink: #E9E3D2;
+      --ink-soft: #ACA289;
+      --blue: #88AEE5;
+      --pink: #D6919D;
+      --rule: #3C3627;
+      --dialogue-bg: rgba(136, 174, 229, 0.09);
+      --card-bg: #272317;
+      --code-bg: rgba(136, 174, 229, 0.13);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 28px rgba(0, 0, 0, 0.45);
+    }
+  }
+  :root[data-theme="dark"] {
+    --site-bg: #12100B;
+    --paper: #201D15;
+    --ink: #E9E3D2;
+    --ink-soft: #ACA289;
+    --blue: #88AEE5;
+    --pink: #D6919D;
+    --rule: #3C3627;
+    --dialogue-bg: rgba(136, 174, 229, 0.09);
+    --card-bg: #272317;
+    --code-bg: rgba(136, 174, 229, 0.13);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 28px rgba(0, 0, 0, 0.45);
+  }
+  :root[data-theme="light"] {
+    --site-bg: #E8E1CF;
+    --paper: #F7F3EA;
+    --ink: #232019;
+    --ink-soft: #57503E;
+    --blue: #2D5DA8;
+    --pink: #A94F60;
+    --rule: #D9D1BC;
+    --dialogue-bg: rgba(45, 93, 168, 0.07);
+    --card-bg: #FCF9F1;
+    --code-bg: rgba(45, 93, 168, 0.09);
+    --shadow: 0 1px 2px rgba(46, 39, 24, 0.10), 0 8px 28px rgba(46, 39, 24, 0.13);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--site-bg);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 1.03rem;
+    line-height: 1.62;
+    padding: clamp(1.2rem, 4vw, 3.5rem) 1rem 4rem;
+  }
+  .wrap { max-width: 47rem; margin: 0 auto; }
+
+  a { color: var(--blue); }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  code {
+    font-family: var(--mono);
+    font-size: 0.86em;
+    background: var(--code-bg);
+    padding: 0.05em 0.35ch;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  strong { font-weight: 700; }
+
+  .masthead { text-align: center; margin-bottom: clamp(2rem, 5vw, 3.2rem); }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin: 0 0 1.3rem;
+  }
+  h1 {
+    font-family: var(--mono);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: clamp(1.35rem, 4.2vw, 2.05rem);
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.32em;
+    margin: 0 auto 1.2rem;
+    max-width: 34ch;
+    text-wrap: balance;
+  }
+  .subtitle {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 1.06rem;
+    max-width: 38rem;
+    margin: 0 auto 1.5rem;
+    text-wrap: balance;
+  }
+  .intro {
+    max-width: 38rem;
+    margin: 0 auto 1.4rem;
+    text-align: left;
+  }
+  .intro .convention { font-style: italic; color: var(--ink-soft); }
+  .prepared {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  .sheet {
+    position: relative;
+    background: var(--paper);
+    border-radius: 2px;
+    box-shadow: var(--shadow);
+    padding: clamp(1.6rem, 5vw, 3.1rem) clamp(1.3rem, 5.5vw, 3.4rem) clamp(1.6rem, 5vw, 2.6rem) clamp(2.2rem, 7vw, 4rem);
+    margin: 0 0 2.4rem;
+  }
+  .sheet::before {
+    content: "";
+    position: absolute;
+    left: 0.85rem;
+    top: 0;
+    bottom: 0;
+    width: 18px;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle 7px at 9px 12%, var(--site-bg) 6px, transparent 7px),
+      radial-gradient(circle 7px at 9px 50%, var(--site-bg) 6px, transparent 7px),
+      radial-gradient(circle 7px at 9px 88%, var(--site-bg) 6px, transparent 7px);
+  }
+  .pagenum {
+    position: absolute;
+    top: 1.15rem;
+    right: clamp(1.3rem, 5.5vw, 3.4rem);
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+  .trans {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    margin: 0 0 1.6rem;
+  }
+  .trans-out { text-align: right; margin: 2rem 0 0; }
+  .slug {
+    font-family: var(--mono);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin: 0 0 1.1rem;
+  }
+  .sheet p { margin: 0 0 1rem; }
+  .rules {
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 1.4rem;
+    padding: 0.8rem 0;
+  }
+  .rules p { margin-bottom: 0.45rem; }
+  .rules p:last-child { margin-bottom: 0; }
+
+  ol.steps {
+    list-style: none;
+    counter-reset: step;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+  ol.steps > li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 2.3rem;
+  }
+  ol.steps > li::before {
+    content: counter(step) ".";
+    position: absolute;
+    left: 0;
+    top: 0.05em;
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--blue);
+  }
+  ol.steps > li > p { margin-bottom: 0.7rem; }
+  ol.steps > li > :last-child { margin-bottom: 0; }
+
+  .dialogue { max-width: 30rem; margin: 1.25rem auto; }
+  .sheet .dialogue p { margin: 0; }
+  .cue {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-align: center;
+    margin: 0;
+  }
+  .sheet .dialogue p.paren {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    text-align: center;
+    margin: 0 0 0.4rem;
+  }
+  .lines {
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    background: var(--dialogue-bg);
+    padding: 0.85rem 1.05rem;
+    border-radius: 2px;
+    margin: 0;
+  }
+
+  .rubric-line,
+  .ready-check,
+  .mode-strip,
+  .recovery {
+    border: 1px solid var(--rule);
+    background: var(--card-bg);
+    padding: 0.75rem 0.95rem;
+    border-radius: 2px;
+  }
+  .rubric-line {
+    font-family: var(--mono);
+    font-size: 0.84rem;
+    line-height: 1.55;
+    margin: 0.9rem 0 0;
+  }
+  .rubric-line .flag { color: var(--pink); font-weight: 700; letter-spacing: 0.05em; }
+  .ready-check { margin: 0.8rem 0 0; }
+  .ready-check p:last-child,
+  .mode-strip p:last-child,
+  .recovery p:last-child { margin-bottom: 0; }
+  .mode-strip {
+    font-family: var(--mono);
+    font-size: 0.84rem;
+    line-height: 1.55;
+    margin: 0 0 1.2rem;
+  }
+  .mode-strip strong { color: var(--blue); letter-spacing: 0.04em; }
+  .recovery { margin: 1rem 0; }
+  .expected {
+    color: var(--ink-soft);
+    font-style: italic;
+    font-size: 0.93em;
+    margin-top: -0.25rem;
+  }
+  .aside-label {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 0 0 0.55rem;
+  }
+  .folder-map {
+    border: 1px solid var(--rule);
+    background: var(--card-bg);
+    border-radius: 2px;
+    padding: 1rem 1.15rem;
+    margin: 1.2rem 0;
+    overflow-x: auto;
+  }
+  .fm-row { display: flex; gap: 1.5ch; align-items: baseline; padding: 0.1rem 0; }
+  .fm-name {
+    font-family: var(--mono);
+    font-size: 0.84rem;
+    font-weight: 700;
+    white-space: pre;
+    flex-shrink: 0;
+  }
+  .fm-name .tree { color: var(--ink-soft); font-weight: 400; }
+  .fm-desc { font-size: 0.86rem; color: var(--ink-soft); font-style: italic; }
+
+  .runin { font-weight: 700; }
+  .section-block { break-inside: avoid; }
+  ul.habits { margin: 0.2rem 0 1rem; padding-left: 1.15rem; }
+  ul.habits li { margin-bottom: 0.5rem; }
+  ul.habits li::marker { color: var(--blue); }
+
+  .credits {
+    margin-top: 2.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .site-footer {
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    letter-spacing: 0.06em;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .masthead, .sheet, .site-footer {
+      animation: fadein 0.9s ease-out both;
+    }
+    .sheet#page-1 { animation-delay: 0.15s; }
+    .sheet#page-2 { animation-delay: 0.3s; }
+    .site-footer { animation-delay: 0.4s; }
+    @keyframes fadein {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: none; }
+    }
+  }
+  @media (max-width: 540px) {
+    .sheet::before { display: none; }
+    .sheet { padding-left: 1.3rem; }
+    .fm-row { flex-wrap: wrap; gap: 0.2ch 1.5ch; }
+  }
+
+  @page { size: Letter; margin: 0; }
+  @media print {
+    :root,
+    :root[data-theme="dark"],
+    :root[data-theme="light"] {
+      --site-bg: #F7F3EA;
+      --paper: #F7F3EA;
+      --ink: #232019;
+      --ink-soft: #6C6451;
+      --blue: #2D5DA8;
+      --pink: #A94F60;
+      --rule: #D9D1BC;
+      --dialogue-bg: #E9EDF2;
+      --card-bg: #FCF9F1;
+      --code-bg: #ECEAE2;
+    }
+    html,
+    body {
+      width: 8.5in;
+      margin: 0;
+      padding: 0;
+      background: var(--paper) !important;
+      color: var(--ink) !important;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+    .masthead,
+    .sheet,
+    .site-footer {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    body {
+      font-size: 8.45pt;
+      line-height: 1.3;
+    }
+    .wrap { width: 8.5in; max-width: none; margin: 0; }
+    .masthead {
+      position: absolute;
+      z-index: 2;
+      top: 0.36in;
+      left: 0.55in;
+      right: 0.55in;
+      height: 1.55in;
+      margin: 0;
+    }
+    .eyebrow {
+      font-size: 6.2pt;
+      letter-spacing: 0.16em;
+      margin: 0 0 0.08in;
+    }
+    h1 {
+      font-size: 14.5pt;
+      line-height: 1.12;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.08in;
+      margin: 0 auto 0.08in;
+      max-width: 7.2in;
+    }
+    .subtitle {
+      font-size: 8pt;
+      line-height: 1.25;
+      max-width: 6.4in;
+      margin: 0 auto 0.08in;
+    }
+    .intro {
+      font-size: 7.65pt;
+      line-height: 1.28;
+      max-width: 6.25in;
+      margin: 0 auto 0.08in;
+      text-align: center;
+    }
+    .prepared {
+      font-size: 5.8pt;
+      letter-spacing: 0.12em;
+    }
+    .sheet {
+      width: 8.5in;
+      height: 11in;
+      margin: 0;
+      border-radius: 0;
+      box-shadow: none;
+      overflow: hidden;
+      break-after: page;
+    }
+    .sheet::before { display: none; }
+    .pagenum {
+      top: 0.3in;
+      right: 0.56in;
+      font-size: 6.8pt;
+    }
+    #page-1 {
+      padding: 2.04in 0.54in 0.38in;
+      column-count: 2;
+      column-gap: 0.4in;
+      column-fill: auto;
+    }
+    #page-2 {
+      padding: 0.61in 0.54in 0.72in;
+      column-count: 2;
+      column-gap: 0.4in;
+      column-fill: auto;
+      position: relative;
+      break-after: auto;
+    }
+    #page-2 .slug { margin-top: 0; }
+    .trans {
+      font-size: 6.4pt;
+      margin: 0 0 0.11in;
+    }
+    .trans-out { margin: 0.13in 0 0; }
+    .slug {
+      font-size: 8.2pt;
+      line-height: 1.15;
+      margin: 0 0 0.11in;
+    }
+    .sheet p { margin: 0 0 0.075in; }
+    .rules {
+      border: 0;
+      padding: 0;
+      margin: 0 0 0.11in;
+    }
+    .rules p { margin-bottom: 0.035in; }
+    ol.steps {
+      display: block;
+      margin: 0;
+      padding: 0;
+    }
+    ol.steps > li {
+      padding-left: 0.22in;
+      margin: 0 0 0.105in;
+      break-inside: avoid;
+    }
+    ol.steps > li::before {
+      font-size: 7.8pt;
+      top: 0.01in;
+    }
+    ol.steps > li > p { margin-bottom: 0.055in; }
+    .column-break { break-before: column; }
+    .dialogue {
+      max-width: 3.05in;
+      margin: 0.07in auto 0.09in;
+      break-inside: avoid;
+    }
+    .cue { font-size: 6.1pt; }
+    .sheet .dialogue p.paren {
+      font-size: 5.7pt;
+      margin-bottom: 0.035in;
+    }
+    .lines {
+      font-size: 6.65pt;
+      line-height: 1.35;
+      padding: 0.09in 0.1in;
+    }
+    code {
+      font-size: 0.84em;
+      padding: 0 0.25ch;
+    }
+    .rubric-line {
+      font-size: 6.15pt;
+      line-height: 1.35;
+      padding: 0.075in 0.09in;
+      margin: 0.07in 0 0.08in;
+    }
+    .ready-check,
+    .mode-strip,
+    .recovery {
+      padding: 0.075in 0.09in;
+      margin: 0.07in 0;
+    }
+    .mode-strip {
+      font-size: 6.55pt;
+      line-height: 1.35;
+      margin-bottom: 0.1in;
+    }
+    .expected {
+      font-size: 7.3pt;
+      margin-top: -0.02in;
+    }
+    .aside-label {
+      font-size: 5.8pt;
+      margin-bottom: 0.035in;
+    }
+    .folder-map {
+      padding: 0.08in 0.1in;
+      margin: 0.08in 0 0.1in;
+      overflow: visible;
+      break-inside: avoid;
+    }
+    .fm-row { gap: 0.8ch; padding: 0; line-height: 1.25; }
+    .fm-name { font-size: 6.1pt; }
+    .fm-desc { font-size: 6.15pt; }
+    .section-block { break-inside: avoid; }
+    ul.habits {
+      margin: 0.02in 0 0.08in;
+      padding-left: 0.17in;
+    }
+    ul.habits li { margin-bottom: 0.045in; }
+    .credits {
+      position: absolute;
+      left: 0.54in;
+      right: 0.54in;
+      bottom: 0.28in;
+      margin: 0;
+      padding-top: 0.09in;
+      font-size: 5.7pt;
+    }
+    .site-footer { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="eyebrow">AVS &middot; Screenwriting Team &middot; Field Guide 3 of 6</p>
+    <h1>File the Workflow, Not the Conversation</h1>
+    <p class="subtitle">Making the team&rsquo;s quality repeatable without retyping the room</p>
+    <div class="intro">
+      <p>Page one turns a repeated pass into a one-page procedure. Page two shows how to run it by name, diagnose failures, and improve the file. The point is not to preserve a clever prompt; it is to make the team&rsquo;s decisions legible to the next writer. <span class="convention">Anything set as dialogue is an instruction you can give the agent word for word; adapt paths and filenames to the production.</span></p>
+    </div>
+    <p class="prepared">Prepared for the AVS screenwriting team &middot; July 2026</p>
+  </header>
+
+  <section class="sheet" id="page-1" aria-label="Page one">
+    <span class="pagenum" aria-hidden="true">1.</span>
+    <p class="trans">Fade in:</p>
+    <h2 class="slug">The second good pass belongs in a file</h2>
+
+    <p>A strong session disappears when its reasoning lives only in chat. That is acceptable for discovery, not recurring team work. The first successful run is an example. When the same pass succeeds again, treat it as a candidate procedure: a named file that captures the repeatable decisions without pretending the conversation itself was the system.</p>
+
+    <div class="rules">
+      <p><strong>Rule 1: File only work the team expects to repeat.</strong></p>
+      <p><strong>Rule 2: State files, modes, outputs, approvals, and stops.</strong></p>
+      <p><strong>Rule 3: When a run exposes a defect, correct the workflow.</strong></p>
+    </div>
+
+    <ol class="steps">
+      <li>
+        <p><strong>Choose a pass with a known good result.</strong> Repetition alone is not enough. Start with self-coverage: a bounded task that has run at least twice and produced an output the team reviewed. Later guides can file prediction scoring, outline stress tests, panel reads, and condensing after those practices exist. Name the stable goal and the human decision the output supports. Leave one-off exploration, taste calls, and project exceptions in the project instructions.</p>
+        <p>A procedure should inherit a judgment the team understands, not grant authority to a result merely because the agent finished it.</p>
+      </li>
+
+      <li>
+        <p><strong>Reconstruct the decision logic, not the transcript.</strong> Ask the agent to identify what had to be known, what happened in what order, what was prohibited, and where a person chose the next move:</p>
+        <div class="dialogue">
+          <p class="cue">The Writer</p>
+          <p class="paren">(to the agent)</p>
+          <p class="lines">PROPOSE only. Turn the approved run in <code>projects/return-visit/coverage/2026-07-10-draft-3.md</code> into <code>workflows/self-coverage.md</code>. Include goal, named inputs, ASK-only steps, output shape, approval point, and stop conditions. Preserve the logic, not chat wording. Show me the file before saving.</p>
+        </div>
+        <p class="expected"><strong>You should get:</strong> a short procedure another session can understand. <strong>Next:</strong> remove anything that depends on unstated memory.</p>
+      </li>
+
+      <li>
+        <p><strong>Strip away conversational debris.</strong> Delete greetings, retries, abandoned wording, and details that belong only to the completed production. Keep the sequence, constraints, definitions, evidence requirements, and decision gates that made the pass trustworthy. Replace &ldquo;as discussed&rdquo; with the actual rule and &ldquo;the usual material&rdquo; with named paths. If a step cannot explain why it exists, it is not ready to become team procedure.</p>
+      </li>
+
+      <li class="column-break">
+        <p><strong>Make every dependency and mode explicit.</strong> Name each required file, including the target draft and the rubric or reviewer profile it depends on. State what happens if one is missing, stale, contradictory, or unreadable. Begin every numbered step with <strong>ASK</strong>, <strong>PROPOSE</strong>, or <strong>APPLY</strong>; a workflow cannot quietly turn analysis into an edit. Creative changes never reach APPLY before a visible human approval point.</p>
+      </li>
+
+      <li>
+        <p><strong>Design the output before polishing the instructions.</strong> Output shape is part of quality: &ldquo;three cited concerns, each separated into evidence, inference, and conflict&rdquo; can be checked; &ldquo;helpful coverage&rdquo; cannot. Say which file, table, or section the run produces, where the writer decides, and what the workflow must never change. Keep one goal, one decision, and one output shape per page. Split the procedure when those diverge.</p>
+
+        <div class="folder-map">
+          <p class="aside-label">One-page workflow anatomy</p>
+          <div class="fm-row"><span class="fm-name">GOAL</span><span class="fm-desc">find evidence-grounded concerns before send-up</span></div>
+          <div class="fm-row"><span class="fm-name">USE / NOT</span><span class="fm-desc">preflight coverage / not revision or prediction</span></div>
+          <div class="fm-row"><span class="fm-name">INPUTS</span><span class="fm-desc">draft PDF &middot; committee rubric &middot; reviewer profile</span></div>
+          <div class="fm-row"><span class="fm-name">STEPS</span><span class="fm-desc">numbered, each with an explicit mode</span></div>
+          <div class="fm-row"><span class="fm-name">OUTPUT</span><span class="fm-desc">cited coverage; evidence / inference / conflict separated</span></div>
+          <div class="fm-row"><span class="fm-name">APPROVAL</span><span class="fm-desc">writer decides whether any concern merits revision</span></div>
+          <div class="fm-row"><span class="fm-name">STOP</span><span class="fm-desc">unreadable input &middot; missing source &middot; expanded scope</span></div>
+          <div class="fm-row"><span class="fm-name">STATUS</span><span class="fm-desc">version &middot; owner &middot; last-tested production and date</span></div>
+        </div>
+      </li>
+
+      <li>
+        <p><strong>Test for hidden context.</strong> The author of a workflow is the worst person to spot what it assumes. Before saving it as trusted, ask for an adversarial read:</p>
+        <div class="dialogue">
+          <p class="cue">The Writer</p>
+          <p class="paren">(to the agent)</p>
+          <p class="lines">ASK only. Read <code>workflows/self-coverage.md</code> as if you had no prior chat. List every missing file, undefined term, hidden assumption, or step whose mode is unclear. Do not rewrite it.</p>
+        </div>
+        <p class="expected"><strong>You should get:</strong> a failure list, not reassurance. <strong>Next:</strong> correct the workflow, then test it in a fresh session.</p>
+        <p>Save approved procedures under <code>workflows/</code>; list their goal, owner, version, and status — <strong>trusted</strong>, <strong>untrusted</strong>, or <strong>retest required</strong> — in <code>workflows/README.md</code>. A second writer should not need the original chat or its author beside them.</p>
+        <div class="ready-check">
+          <p class="aside-label">Ready when</p>
+          <p>A fresh session can name the goal, required files, prohibited actions, output shape, stop conditions, and approval point from the workflow alone &mdash; before it runs a step.</p>
+        </div>
+      </li>
+    </ol>
+
+    <p class="trans trans-out">Cut to:</p>
+  </section>
+
+  <section class="sheet" id="page-2" aria-label="Page two">
+    <span class="pagenum" aria-hidden="true">2.</span>
+    <h2 class="slug">Short asks, consistent runs</h2>
+
+    <p>Once a procedure passes the fresh-session test, run it by filename and target. The shorter request is not a shortcut; it points to a fuller, reviewable contract. The workflow supplies the method. The request supplies this production&rsquo;s target.</p>
+
+    <div class="section-block">
+      <div class="dialogue">
+        <p class="cue">The Writer</p>
+        <p class="paren">(to the agent)</p>
+        <p class="lines">ASK only. Run <code>workflows/self-coverage.md</code> on <code>projects/return-visit/draft-3.pdf</code>. Use the rubric and reviewer profile named by the workflow. Stop on any missing or unreadable input and before every file change.</p>
+      </div>
+      <p class="expected"><strong>You should get:</strong> the same output shape promised by the workflow. <strong>Next:</strong> compare the run with the procedure before judging the prose.</p>
+    </div>
+
+    <div class="section-block">
+      <p><span class="runin">Review on two levels.</span> Separate whether the agent followed the procedure from whether the procedure described quality well enough:</p>
+      <ul class="habits">
+        <li><strong>Execution failure:</strong> a clear step was skipped, misread, or performed in the wrong mode. Point to the line, expose the mismatch, and rerun only from clean inputs.</li>
+        <li><strong>Procedure failure:</strong> a faithful run could satisfy the words and still omit, blur, or contradict something quality required. Change the canonical workflow, not merely this run.</li>
+      </ul>
+      <p>That distinction keeps diagnosis honest. Do not compensate for a procedure failure with a longer one-off prompt or a hand-repaired output; both leave the same trap for the next writer.</p>
+    </div>
+
+    <div class="section-block">
+      <p><span class="runin">Repair the smallest responsible unit.</span> Treat a failed run as evidence about the procedure. Locate the line that permitted the failure, then request a minimal diff:</p>
+      <div class="dialogue">
+        <p class="cue">The Writer</p>
+        <p class="paren">(to the agent)</p>
+        <p class="lines">PROPOSE only. The latest run failed this requirement: <code>[describe the missing or incorrect result]</code>. Compare the output with <code>workflows/self-coverage.md</code>, identify the line that allowed the failure, and show the smallest preventive diff. Change neither file until I approve.</p>
+      </div>
+      <p class="expected"><strong>You should get:</strong> one diagnosed defect and a minimal procedure change. <strong>Next:</strong> approve the diff, rerun from clean inputs, and label the workflow last-tested.</p>
+      <p>Keep one owner for the canonical file. Record what changed, advance the version, and archive the replaced version intact. If a rubric, reviewer profile, or folder schema changes, mark affected workflows for retest; a previously good run does not prove that a changed dependency still works.</p>
+    </div>
+
+    <div class="section-block column-break">
+      <p><span class="runin">Split before the page becomes a platform.</span> One page is a design constraint. A long workflow often hides two different goals or approval decisions:</p>
+      <div class="dialogue">
+        <p class="cue">The Writer</p>
+        <p class="paren">(to the agent)</p>
+        <p class="lines">ASK only. Review <code>workflows/self-coverage.md</code>. Does it mix coverage with prediction filing, revision, or another decision? If so, show where the boundary belongs and why. Change nothing.</p>
+      </div>
+      <p class="expected"><strong>You should get:</strong> a reasoned keep-or-split decision. <strong>Next:</strong> split only when the reader would otherwise make two different decisions.</p>
+      <p>Do not proceduralize every task. Discovery, creative judgment, and unusual production needs may remain direct conversations. Shared workflows earn their place by making a bounded, repeated team pass easier to run and easier to inspect.</p>
+    </div>
+
+    <div class="section-block">
+      <p><span class="runin">Habits that compound.</span></p>
+      <ul class="habits">
+        <li><strong>Name workflows by outcome, not tool:</strong> <code>self-coverage.md</code>, not <code>claude-prompt.md</code>.</li>
+        <li><strong>Use named inputs.</strong> Paths and source roles replace &ldquo;the usual files.&rdquo;</li>
+        <li><strong>Keep choices visible.</strong> Every route to APPLY passes an explicit human approval point.</li>
+        <li><strong>Record version and last test.</strong> Include production, date, and the person who reviewed the result.</li>
+        <li><strong>Retest dependencies.</strong> Rubric, profile, policy, or folder changes can invalidate a procedure.</li>
+        <li><strong>Keep exceptions local.</strong> Project instructions should not bloat the shared workflow.</li>
+      </ul>
+    </div>
+
+    <div class="recovery">
+      <p class="aside-label">When a workflow becomes untrusted</p>
+      <p>Wrong input, wrong mode, silent file changes, or dependence on unstated chat: stop the run; inspect the sources and diff; restore affected files; mark the workflow untrusted; then repair and fresh-session test it before anyone runs it again.</p>
+    </div>
+
+    <p><span class="runin">Guardrail.</span> Repeatability is not correctness. A procedure can reproduce a bad judgment perfectly, and consistent output is not evidence that the underlying criterion is sound. Approved sources, explicit uncertainty, writer judgment, and periodic fresh-session tests remain the standard. The workflow coordinates the pass; it does not inherit authorship or approval.</p>
+
+    <div class="ready-check">
+      <p class="aside-label">Proof of done</p>
+      <p>The same writer in a fresh session &mdash; or a second writer &mdash; can name the workflow and target, receive the documented output shape, reach the stated approval point, and explain every stop without recovering the original conversation.</p>
+    </div>
+
+    <p class="trans trans-out">Fade out.</p>
+
+    <div class="credits">
+      <span>AVS &middot; Audio Video Services</span>
+      <span>Procedure &middot; Guide 3 of 6</span>
+      <span>Agentic Screenwriting Field Guide &middot; 2 pp.</span>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>One named goal &middot; explicit files and modes &middot; a reviewable output &middot; a visible human decision</p>
+  </footer>
+
+</div>
+</body>
+</html>

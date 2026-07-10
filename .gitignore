@@ -1,0 +1,17 @@
+.DS_Store
+.claude/
+briefs/
+
+# Internal review material
+AVS Agentic Screenwriting Series - Review Index.md
+
+# Superseded drafts and local PDF masters
+AVS Agentic Screenwriting Guide - website.html
+AVS Agentic Screenwriting Guide.pdf
+AVS Agentic Screenwriting Guide Vol 2 - website.html
+AVS Agentic Screenwriting Guide Vol 2.pdf
+/AVS Agentic Screenwriting Guide*.pdf
+
+# Python
+__pycache__/
+*.pyc

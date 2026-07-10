@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Widen the Room Before Approval Day</title>
+<style>
+  :root {
+    --site-bg: #E8E1CF;
+    --paper: #F7F3EA;
+    --ink: #232019;
+    --ink-soft: #57503E;
+    --blue: #2D5DA8;
+    --pink: #A94F60;
+    --rule: #D9D1BC;
+    --dialogue-bg: rgba(45, 93, 168, 0.07);
+    --card-bg: #FCF9F1;
+    --code-bg: rgba(45, 93, 168, 0.09);
+    --shadow: 0 1px 2px rgba(46, 39, 24, 0.10), 0 8px 28px rgba(46, 39, 24, 0.13);
+    --mono: "Courier Prime", "Courier New", Courier, monospace;
+    --serif: Charter, "Iowan Old Style", Georgia, "Times New Roman", serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --site-bg: #12100B;
+      --paper: #201D15;
+      --ink: #E9E3D2;
+      --ink-soft: #ACA289;
+      --blue: #88AEE5;
+      --pink: #D6919D;
+      --rule: #3C3627;
+      --dialogue-bg: rgba(136, 174, 229, 0.09);
+      --card-bg: #272317;
+      --code-bg: rgba(136, 174, 229, 0.13);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 28px rgba(0, 0, 0, 0.45);
+    }
+  }
+  :root[data-theme="dark"] {
+    --site-bg: #12100B;
+    --paper: #201D15;
+    --ink: #E9E3D2;
+    --ink-soft: #ACA289;
+    --blue: #88AEE5;
+    --pink: #D6919D;
+    --rule: #3C3627;
+    --dialogue-bg: rgba(136, 174, 229, 0.09);
+    --card-bg: #272317;
+    --code-bg: rgba(136, 174, 229, 0.13);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 28px rgba(0, 0, 0, 0.45);
+  }
+  :root[data-theme="light"] {
+    --site-bg: #E8E1CF;
+    --paper: #F7F3EA;
+    --ink: #232019;
+    --ink-soft: #57503E;
+    --blue: #2D5DA8;
+    --pink: #A94F60;
+    --rule: #D9D1BC;
+    --dialogue-bg: rgba(45, 93, 168, 0.07);
+    --card-bg: #FCF9F1;
+    --code-bg: rgba(45, 93, 168, 0.09);
+    --shadow: 0 1px 2px rgba(46, 39, 24, 0.10), 0 8px 28px rgba(46, 39, 24, 0.13);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--site-bg);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 1.03rem;
+    line-height: 1.62;
+    padding: clamp(1.2rem, 4vw, 3.5rem) 1rem 4rem;
+  }
+  .wrap { max-width: 47rem; margin: 0 auto; }
+
+  a { color: var(--blue); }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  code {
+    font-family: var(--mono);
+    font-size: 0.86em;
+    background: var(--code-bg);
+    padding: 0.05em 0.35ch;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  strong { font-weight: 700; }
+
+  .masthead { text-align: center; margin-bottom: clamp(2rem, 5vw, 3.2rem); }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin: 0 0 1.3rem;
+  }
+  h1 {
+    font-family: var(--mono);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: clamp(1.35rem, 4.2vw, 2.05rem);
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.32em;
+    margin: 0 auto 1.2rem;
+    max-width: 34ch;
+    text-wrap: balance;
+  }
+  .subtitle {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 1.06rem;
+    max-width: 38rem;
+    margin: 0 auto 1.5rem;
+    text-wrap: balance;
+  }
+  .intro {
+    max-width: 38rem;
+    margin: 0 auto 1.4rem;
+    text-align: left;
+  }
+  .intro .convention { font-style: italic; color: var(--ink-soft); }
+  .prepared {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  .sheet {
+    position: relative;
+    background: var(--paper);
+    border-radius: 2px;
+    box-shadow: var(--shadow);
+    padding: clamp(1.6rem, 5vw, 3.1rem) clamp(1.3rem, 5.5vw, 3.4rem) clamp(1.6rem, 5vw, 2.6rem) clamp(2.2rem, 7vw, 4rem);
+    margin: 0 0 2.4rem;
+  }
+  .sheet::before {
+    content: "";
+    position: absolute;
+    left: 0.85rem;
+    top: 0;
+    bottom: 0;
+    width: 18px;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle 7px at 9px 12%, var(--site-bg) 6px, transparent 7px),
+      radial-gradient(circle 7px at 9px 50%, var(--site-bg) 6px, transparent 7px),
+      radial-gradient(circle 7px at 9px 88%, var(--site-bg) 6px, transparent 7px);
+  }
+  .pagenum {
+    position: absolute;
+    top: 1.15rem;
+    right: clamp(1.3rem, 5.5vw, 3.4rem);
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+  .trans {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    margin: 0 0 1.6rem;
+  }
+  .trans-out { text-align: right; margin: 2rem 0 0; }
+  .slug {
+    font-family: var(--mono);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin: 0 0 1.1rem;
+  }
+  .sheet p { margin: 0 0 1rem; }
+  .rules {
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 1.4rem;
+    padding: 0.8rem 0;
+  }
+  .rules p { margin-bottom: 0.45rem; }
+  .rules p:last-child { margin-bottom: 0; }
+
+  ol.steps {
+    list-style: none;
+    counter-reset: step;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+  ol.steps > li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 2.3rem;
+  }
+  ol.steps > li::before {
+    content: counter(step) ".";
+    position: absolute;
+    left: 0;
+    top: 0.05em;
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--blue);
+  }
+  ol.steps > li > p { margin-bottom: 0.7rem; }
+  ol.steps > li > :last-child { margin-bottom: 0; }
+
+  .dialogue { max-width: 30rem; margin: 1.25rem auto; }
+  .sheet .dialogue p { margin: 0; }
+  .cue {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-align: center;
+    margin: 0;
+  }
+  .sheet .dialogue p.paren {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    text-align: center;
+    margin: 0 0 0.4rem;
+  }
+  .lines {
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    background: var(--dialogue-bg);
+    padding: 0.85rem 1.05rem;
+    border-radius: 2px;
+    margin: 0;
+  }
+
+  .rubric-line,
+  .ready-check,
+  .mode-strip,
+  .recovery {
+    border: 1px solid var(--rule);
+    background: var(--card-bg);
+    padding: 0.75rem 0.95rem;
+    border-radius: 2px;
+  }
+  .rubric-line {
+    font-family: var(--mono);
+    font-size: 0.84rem;
+    line-height: 1.55;
+    margin: 0.9rem 0 0;
+  }
+  .rubric-line .flag { color: var(--pink); font-weight: 700; letter-spacing: 0.05em; }
+  .ready-check { margin: 0.8rem 0 0; }
+  .ready-check p:last-child,
+  .mode-strip p:last-child,
+  .recovery p:last-child { margin-bottom: 0; }
+  .mode-strip {
+    font-family: var(--mono);
+    font-size: 0.84rem;
+    line-height: 1.55;
+    margin: 0 0 1.2rem;
+  }
+  .mode-strip strong { color: var(--blue); letter-spacing: 0.04em; }
+  .recovery { margin: 1rem 0; }
+  .expected {
+    color: var(--ink-soft);
+    font-style: italic;
+    font-size: 0.93em;
+    margin-top: -0.25rem;
+  }
+  .aside-label {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 0 0 0.55rem;
+  }
+  .folder-map {
+    border: 1px solid var(--rule);
+    background: var(--card-bg);
+    border-radius: 2px;
+    padding: 1rem 1.15rem;
+    margin: 1.2rem 0;
+    overflow-x: auto;
+  }
+  .fm-row { display: flex; gap: 1.5ch; align-items: baseline; padding: 0.1rem 0; }
+  .fm-name {
+    font-family: var(--mono);
+    font-size: 0.84rem;
+    font-weight: 700;
+    white-space: pre;
+    flex-shrink: 0;
+  }
+  .fm-name .tree { color: var(--ink-soft); font-weight: 400; }
+  .fm-desc { font-size: 0.86rem; color: var(--ink-soft); font-style: italic; }
+
+  .runin { font-weight: 700; }
+  .section-block { break-inside: avoid; }
+  ul.habits { margin: 0.2rem 0 1rem; padding-left: 1.15rem; }
+  ul.habits li { margin-bottom: 0.5rem; }
+  ul.habits li::marker { color: var(--blue); }
+
+  .credits {
+    margin-top: 2.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .site-footer {
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    letter-spacing: 0.06em;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .masthead, .sheet, .site-footer {
+      animation: fadein 0.9s ease-out both;
+    }
+    .sheet#page-1 { animation-delay: 0.15s; }
+    .sheet#page-2 { animation-delay: 0.3s; }
+    .site-footer { animation-delay: 0.4s; }
+    @keyframes fadein {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: none; }
+    }
+  }
+  @media (max-width: 540px) {
+    .sheet::before { display: none; }
+    .sheet { padding-left: 1.3rem; }
+    .fm-row { flex-wrap: wrap; gap: 0.2ch 1.5ch; }
+  }
+
+  @page { size: Letter; margin: 0; }
+  @media print {
+    :root,
+    :root[data-theme="dark"],
+    :root[data-theme="light"] {
+      --site-bg: #F7F3EA;
+      --paper: #F7F3EA;
+      --ink: #232019;
+      --ink-soft: #6C6451;
+      --blue: #2D5DA8;
+      --pink: #A94F60;
+      --rule: #D9D1BC;
+      --dialogue-bg: #E9EDF2;
+      --card-bg: #FCF9F1;
+      --code-bg: #ECEAE2;
+    }
+    html,
+    body {
+      width: 8.5in;
+      margin: 0;
+      padding: 0;
+      background: var(--paper) !important;
+      color: var(--ink) !important;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+    .masthead,
+    .sheet,
+    .site-footer {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    body {
+      font-size: 8.45pt;
+      line-height: 1.3;
+    }
+    .wrap { width: 8.5in; max-width: none; margin: 0; }
+    .masthead {
+      position: absolute;
+      z-index: 2;
+      top: 0.36in;
+      left: 0.55in;
+      right: 0.55in;
+      height: 1.55in;
+      margin: 0;
+    }
+    .eyebrow {
+      font-size: 6.2pt;
+      letter-spacing: 0.16em;
+      margin: 0 0 0.08in;
+    }
+    h1 {
+      font-size: 14.5pt;
+      line-height: 1.12;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.08in;
+      margin: 0 auto 0.08in;
+      max-width: 7.2in;
+    }
+    .subtitle {
+      font-size: 8pt;
+      line-height: 1.25;
+      max-width: 6.4in;
+      margin: 0 auto 0.08in;
+    }
+    .intro {
+      font-size: 7.65pt;
+      line-height: 1.28;
+      max-width: 6.25in;
+      margin: 0 auto 0.08in;
+      text-align: center;
+    }
+    .prepared {
+      font-size: 5.8pt;
+      letter-spacing: 0.12em;
+    }
+    .sheet {
+      width: 8.5in;
+      height: 11in;
+      margin: 0;
+      border-radius: 0;
+      box-shadow: none;
+      overflow: hidden;
+      break-after: page;
+    }
+    .sheet::before { display: none; }
+    .pagenum {
+      top: 0.3in;
+      right: 0.56in;
+      font-size: 6.8pt;
+    }
+    #page-1 {
+      padding: 2.04in 0.54in 0.38in;
+      column-count: 2;
+      column-gap: 0.4in;
+      column-fill: auto;
+    }
+    #page-2 {
+      padding: 0.61in 0.54in 0.72in;
+      column-count: 2;
+      column-gap: 0.4in;
+      column-fill: auto;
+      position: relative;
+      break-after: auto;
+    }
+    #page-2 .slug { margin-top: 0; }
+    .trans {
+      font-size: 6.4pt;
+      margin: 0 0 0.11in;
+    }
+    .trans-out { margin: 0.13in 0 0; }
+    .slug {
+      font-size: 8.2pt;
+      line-height: 1.15;
+      margin: 0 0 0.11in;
+    }
+    .sheet p { margin: 0 0 0.075in; }
+    .rules {
+      border: 0;
+      padding: 0;
+      margin: 0 0 0.11in;
+    }
+    .rules p { margin-bottom: 0.035in; }
+    ol.steps {
+      display: block;
+      margin: 0;
+      padding: 0;
+    }
+    ol.steps > li {
+      padding-left: 0.22in;
+      margin: 0 0 0.105in;
+      break-inside: avoid;
+    }
+    ol.steps > li::before {
+      font-size: 7.8pt;
+      top: 0.01in;
+    }
+    ol.steps > li > p { margin-bottom: 0.055in; }
+    .column-break { break-before: column; }
+    .dialogue {
+      max-width: 3.05in;
+      margin: 0.07in auto 0.09in;
+      break-inside: avoid;
+    }
+    .cue { font-size: 6.1pt; }
+    .sheet .dialogue p.paren {
+      font-size: 5.7pt;
+      margin-bottom: 0.035in;
+    }
+    .lines {
+      font-size: 6.65pt;
+      line-height: 1.35;
+      padding: 0.09in 0.1in;
+    }
+    code {
+      font-size: 0.84em;
+      padding: 0 0.25ch;
+    }
+    .rubric-line {
+      font-size: 6.15pt;
+      line-height: 1.35;
+      padding: 0.075in 0.09in;
+      margin: 0.07in 0 0.08in;
+    }
+    .ready-check,
+    .mode-strip,
+    .recovery {
+      padding: 0.075in 0.09in;
+      margin: 0.07in 0;
+    }
+    .mode-strip {
+      font-size: 6.55pt;
+      line-height: 1.35;
+      margin-bottom: 0.1in;
+    }
+    .expected {
+      font-size: 7.3pt;
+      margin-top: -0.02in;
+    }
+    .aside-label {
+      font-size: 5.8pt;
+      margin-bottom: 0.035in;
+    }
+    .folder-map {
+      padding: 0.08in 0.1in;
+      margin: 0.08in 0 0.1in;
+      overflow: visible;
+      break-inside: avoid;
+    }
+    .fm-row { gap: 0.8ch; padding: 0; line-height: 1.25; }
+    .fm-name { font-size: 6.1pt; }
+    .fm-desc { font-size: 6.15pt; }
+    .section-block { break-inside: avoid; }
+    ul.habits {
+      margin: 0.02in 0 0.08in;
+      padding-left: 0.17in;
+    }
+    ul.habits li { margin-bottom: 0.045in; }
+    .credits {
+      position: absolute;
+      left: 0.54in;
+      right: 0.54in;
+      bottom: 0.28in;
+      margin: 0;
+      padding-top: 0.09in;
+      font-size: 5.7pt;
+    }
+    .site-footer { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="eyebrow">AVS &middot; Screenwriting Team &middot; Field Guide 5 of 6</p>
+    <h1>Widen the Room Before Approval Day</h1>
+    <p class="subtitle">Bounded revision, independent lenses, and a wider read before send-up</p>
+    <div class="intro">
+      <p>Page one turns a single note into a bounded, inspectable revision. Page two widens the read without pretending agents are a committee. <span class="convention">Anything set as dialogue is an instruction you can give the agent word for word; adapt filenames, lenses, and constraints to the production.</span></p>
+    </div>
+    <p class="prepared">Prepared for the AVS screenwriting team &middot; July 2026</p>
+  </header>
+
+  <section class="sheet" id="page-1" aria-label="Page one">
+    <span class="pagenum" aria-hidden="true">1.</span>
+    <p class="trans">Fade in:</p>
+    <h2 class="slug">One note, one decision trail</h2>
+
+    <p>Approval-day surprises often begin earlier, when a broad note becomes an equally broad rewrite. A bounded pass keeps diagnosis, proposal, approval, and application separate. The separation is not bureaucracy; it protects voice, makes each choice reviewable, and lets the writer discover whether a change solved the named problem without quietly creating five others.</p>
+
+    <div class="rules">
+      <p><strong>Rule 1: One note per pass.</strong> Scope is a quality boundary; change one variable and read the result.</p>
+      <p><strong>Rule 2: Voice remains in PROPOSE.</strong> APPLY is for named, approved mechanical work.</p>
+      <p><strong>Rule 3: The writer approves items, not a sweeping rewrite.</strong> Every accepted line leaves a decision trail.</p>
+    </div>
+
+    <p><span class="runin">Mechanical is a permission category, not a judgment of importance.</span> A formatting repair can change pagination; a dictated trim can weaken a setup. If wording, emphasis, rhythm, or implication is in play, leave the file untouched and keep the choice in PROPOSE.</p>
+
+    <ol class="steps">
+      <li>
+        <p><strong>File the note before interpreting it.</strong> Copy the incoming note verbatim into <code>projects/return-visit/revision-pass-log.md</code>. Record source, date, stage, draft, and cited pages in the canonical PDF. Name the pass for one concern and list facts that may not move. If two notes require different judgments, they require different passes.</p>
+      </li>
+
+      <li>
+        <p><strong>Diagnose what the note touches.</strong> Begin with impact, not solutions:</p>
+        <div class="dialogue">
+          <p class="cue">The Writer</p>
+          <p class="paren">(to the agent)</p>
+          <p class="lines">ASK only. Read the pacing note in <code>projects/return-visit/revision-pass-log.md</code> against <code>projects/return-visit/draft-4.pdf</code>, <code>projects/return-visit/story-bible.md</code>, and <code>rubrics/committee.md</code>. List affected scenes, promises, and continuity facts. Cite each file. Do not propose changes.</p>
+        </div>
+        <p class="expected"><strong>You should get:</strong> a bounded impact map, including uncertainty and conflicts. <strong>Next:</strong> decide which story facts the proposal must preserve.</p>
+      </li>
+
+      <li>
+        <p><strong>Request options as numbered items.</strong> A marked list keeps the writer in the decision. It also prevents a plausible rewrite from concealing unrelated edits:</p>
+        <div class="dialogue">
+          <p class="cue">The Writer</p>
+          <p class="paren">(to the agent)</p>
+          <p class="lines">PROPOSE only. Using the pacing note in <code>projects/return-visit/revision-pass-log.md</code>, list affected lines in <code>projects/return-visit/draft-4.pdf</code> and suggested changes. Preserve reveal and midpoint. Number each item with rationale and expected effect. Change nothing until I approve.</p>
+        </div>
+        <p class="expected"><strong>You should get:</strong> a reviewable list rather than rewritten pages. <strong>Next:</strong> approve, alter, defer, or reject every numbered item.</p>
+      </li>
+
+      <li class="column-break">
+        <p><strong>Make the writer&rsquo;s decision explicit.</strong> Approve only items that solve the note in the production&rsquo;s voice. Revise sound diagnoses whose language is wrong; defer work for another pass; reject changes to intentional choices. Record the reason in <code>projects/return-visit/revision-pass-log.md</code>. Approval applies to the numbered wording shown, not the agent&rsquo;s broader interpretation.</p>
+        <div class="folder-map">
+          <p class="aside-label">Revision pass log</p>
+          <div class="fm-row"><span class="fm-name">PASS 07</span><span class="fm-desc">pacing &middot; pp. 12&ndash;18</span></div>
+          <div class="fm-row"><span class="fm-name">Approved</span><span class="fm-desc">items 2, 4</span></div>
+          <div class="fm-row"><span class="fm-name">Deferred</span><span class="fm-desc">item 1 &middot; separate continuity pass</span></div>
+          <div class="fm-row"><span class="fm-name">Rejected</span><span class="fm-desc">item 3 &middot; changes voice</span></div>
+          <div class="fm-row"><span class="fm-name">Snapshot</span><span class="fm-desc">post-pacing-pass</span></div>
+        </div>
+      </li>
+
+      <li>
+        <p><strong>Apply only the recorded decision.</strong> Do not convert creative approval into permission to polish nearby lines:</p>
+        <div class="dialogue">
+          <p class="cue">The Writer</p>
+          <p class="paren">(to the agent)</p>
+          <p class="lines">APPLY only approved items 2 and 4 to <code>projects/return-visit/draft-4.fountain</code>. Touch no other lines. Show the diff, rerun continuity on affected scenes, and stop before saving a snapshot.</p>
+        </div>
+        <p class="expected"><strong>You should get:</strong> a narrow diff matching the approval record. <strong>Next:</strong> inspect each changed line; reject scope creep before anything is saved.</p>
+      </li>
+
+      <li>
+        <p><strong>Test the pass, then freeze it.</strong> Read the changed scenes in context. Check continuity against the story bible and regenerate the review PDF so page references match the outgoing draft. If the fix moved a protected beat, introduced an unapproved wording change, or broke pagination, restore the prior snapshot and narrow the request. When the pass holds, label the snapshot and add its name to the log. A snapshot records a reviewed state; it is not a shortcut around the final human read.</p>
+        <div class="ready-check">
+          <p class="aside-label">Ready when</p>
+          <p>Every changed line traces to the verbatim note, a numbered proposal, the writer&rsquo;s decision, the inspected diff, and an approved snapshot. The chat may disappear without taking the rationale with it.</p>
+        </div>
+      </li>
+    </ol>
+
+    <p class="trans trans-out">Cut to:</p>
+  </section>
+
+  <section class="sheet" id="page-2" aria-label="Page two">
+    <span class="pagenum" aria-hidden="true">2.</span>
+    <h2 class="slug">Independent lenses; one writer&rsquo;s decision</h2>
+
+    <p>A wider read is useful when the cost of a late surprise merits it. A lens is a production question, not a committee persona. More reports create more angles of attention, not more authority.</p>
+
+    <div class="section-block">
+      <p><span class="runin">Define only the lenses the draft needs.</span> Teaching clarity, pacing, character-continuity, and first-time-viewer accessibility ask different questions. A lens may report &ldquo;nothing material.&rdquo; Never imitate a named reviewer.</p>
+    </div>
+
+    <div class="section-block">
+      <p><span class="runin">File the panel before running it.</span> Use Guide 3&rsquo;s one-page anatomy:</p>
+      <div class="dialogue">
+        <p class="cue">The Writer</p>
+        <p class="paren">(to the agent)</p>
+        <p class="lines">PROPOSE only. Draft <code>workflows/panel-read.md</code>: named inputs; one isolated ASK step per approved lens; reports under <code>projects/return-visit/panel/</code>; a later disagreement-map step; and stops for missing sources, shared output, or requested fixes. Show me the workflow. Change nothing until I approve.</p>
+      </div>
+      <p class="expected"><strong>You should get:</strong> one procedure that protects independent reads. <strong>Next:</strong> fresh-session test and approve it before the first panel.</p>
+    </div>
+
+    <div class="section-block">
+      <p><span class="runin">Keep every read independent.</span> Give each lens the same approved inputs, but no other report or desired answer:</p>
+      <div class="dialogue">
+        <p class="cue">The Writer</p>
+        <p class="paren">(to the agent)</p>
+        <p class="lines">ASK only. Run <code>workflows/panel-read.md</code> on <code>projects/return-visit/draft-4.pdf</code>. Produce separate cited reports for the approved lenses. Keep every lens isolated. Stop on missing inputs or shared output. Do not recommend fixes.</p>
+      </div>
+      <p class="expected"><strong>You should get:</strong> one source-cited report per approved lens, without convergence through shared output. <strong>Next:</strong> verify each report names its inputs, citations, and uncertainties.</p>
+    </div>
+
+    <div class="folder-map">
+      <p class="aside-label">The durable record</p>
+      <div class="fm-row"><span class="fm-name">projects/return-visit/</span></div>
+      <div class="fm-row"><span class="fm-name"><span class="tree">├─ </span>panel/[lens].md</span><span class="fm-desc">one independent report per lens</span></div>
+      <div class="fm-row"><span class="fm-name"><span class="tree">├─ </span>panel/disagreement-map.md</span><span class="fm-desc">convergence, conflict, assumptions</span></div>
+      <div class="fm-row"><span class="fm-name"><span class="tree">├─ </span>predictions/[dated-draft].md</span><span class="fm-desc">pre-review record, frozen</span></div>
+      <div class="fm-row"><span class="fm-name"><span class="tree">└─ </span>pre-approval-checklist.md</span><span class="fm-desc">outgoing gate + human sign-off</span></div>
+    </div>
+
+    <div class="section-block">
+      <p><span class="runin">Synthesize disagreement, not a verdict.</span> Wait until every report is final. Then map the pages and assumptions that deserve the writer&rsquo;s attention:</p>
+      <div class="dialogue">
+        <p class="cue">The Writer</p>
+        <p class="paren">(to the agent)</p>
+        <p class="lines">ASK only. After all reports are final, write <code>projects/return-visit/panel/disagreement-map.md</code>: where lenses converge, where they conflict, and which assumptions create conflict. Quote each report. Do not rank lenses or decide changes.</p>
+      </div>
+      <p class="expected"><strong>You should get:</strong> contested pages, shared concerns, and the assumptions underneath both. <strong>Next:</strong> investigate disagreement first; decide whether any finding merits its own bounded pass.</p>
+      <p>The map never votes, averages judgments, or merges language into a rewrite. The writer decides what matters.</p>
+    </div>
+
+    <div class="section-block">
+      <p><span class="runin">Build the send-up package.</span> After any panel-driven revision, regenerate the PDF, rerun coverage, and freeze its concerns:</p>
+      <div class="dialogue">
+        <p class="cue">The Writer</p>
+        <p class="paren">(to the agent)</p>
+        <p class="lines">ASK only. Run <code>workflows/self-coverage.md</code> on <code>projects/return-visit/draft-4.pdf</code>. Under <code>projects/return-visit/</code>, save the cited result as <code>coverage/2026-07-10-draft-4.md</code> and its concerns as <code>predictions/2026-07-10-draft-4.md</code>. Do not add concerns or change the draft.</p>
+      </div>
+      <p class="expected"><strong>You should get:</strong> final-draft coverage and a matching frozen prediction. <strong>Next:</strong> verify both, then complete the gate:</p>
+      <ul class="habits">
+        <li>coverage, prediction, and panel records match the outgoing PDF;</li>
+        <li>accepted passes have decisions, diffs, and snapshots; and</li>
+        <li>a person has approved the outgoing draft.</li>
+      </ul>
+      <div class="dialogue">
+        <p class="cue">The Writer</p>
+        <p class="paren">(to the agent)</p>
+        <p class="lines">PROPOSE only. Prepare <code>projects/return-visit/pre-approval-checklist.md</code> for <code>projects/return-visit/draft-4.pdf</code>. Link coverage, frozen prediction, panel reports, disagreement map, pass logs, diffs, snapshots, and canonical PDF. Mark anything missing; do not change or send the draft.</p>
+      </div>
+      <p class="expected"><strong>You should get:</strong> a source-linked gate with missing items visible. <strong>Next:</strong> a person resolves the gaps and approves the outgoing draft.</p>
+    </div>
+
+    <div class="recovery">
+      <p class="aside-label">When the room is contaminated</p>
+      <p>If reports echo one another, a lens saw earlier output, or APPLY touches unapproved lines, stop. Discard contaminated reports or restore the last approved snapshot; verify the inputs and isolation; then rerun the narrow step.</p>
+    </div>
+
+    <p><span class="runin">Guardrail.</span> Panel and self-coverage are preflights, never sign-off. The writer owns the voice and revisions; a person approves the outgoing draft; actual notes remain the evidence.</p>
+
+    <p class="trans trans-out">Fade out.</p>
+
+    <div class="credits">
+      <span>AVS &middot; Audio Video Services</span>
+      <span>Pre-approval &middot; Guide 5 of 6</span>
+      <span>Agentic Screenwriting Field Guide &middot; 2 pp.</span>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>Examples: Claude Fable 5 through Claude Code and ChatGPT 5.6 Sol through agent mode &middot; tool behavior changes, so verify the working folder and loaded brief</p>
+  </footer>
+
+</div>
+</body>
+</html>

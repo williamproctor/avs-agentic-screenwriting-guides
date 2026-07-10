@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Turn a repeated good pass into a one-page procedure with named files, modes, outputs, approvals, and stops.">
+  <meta name="description" content="After a second reviewed success, save the steps, files, stop conditions, and approval points in one reusable procedure.">
   <meta name="theme-color" content="#f7f3ea">
   <meta property="og:type" content="website">
   <meta property="og:title" content="File the Workflow, Not the Conversation">
-  <meta property="og:description" content="Turn a repeated good pass into a one-page procedure with named files, modes, outputs, approvals, and stops.">
+  <meta property="og:description" content="After a second reviewed success, save the steps, files, stop conditions, and approval points in one reusable procedure.">
   <meta property="og:url" content="https://williamproctor.github.io/avs-agentic-screenwriting-guides/guides/03-file-the-workflow.html">
   <link rel="canonical" href="https://williamproctor.github.io/avs-agentic-screenwriting-guides/guides/03-file-the-workflow.html">
   <link rel="stylesheet" href="../assets/site.css">
@@ -105,29 +105,29 @@
 <header class="masthead">
     <p class="eyebrow">AVS &middot; Screenwriting Team &middot; Field Guide 3 of 6</p>
     <h1>File the Workflow, Not the Conversation</h1>
-    <p class="subtitle">Making the team&rsquo;s quality repeatable without retyping the room</p>
+    <p class="subtitle">Turn a reviewed pass into a workflow another writer can run</p>
     <div class="intro">
-      <p>Page one turns a repeated pass into a one-page procedure. Page two shows how to run it by name, diagnose failures, and improve the file. The point is not to preserve a clever prompt; it is to make the team&rsquo;s decisions legible to the next writer. <span class="convention">Anything set as dialogue is an instruction you can give the agent word for word; adapt paths and filenames to the production.</span></p>
+      <p>After the team has reviewed two successful runs of the same pass, document the files, modes, output, approval point, and stop conditions another writer needs. Test the workflow without the original chat. If the test exposes a gap in the procedure, fix the canonical file. <span class="convention">Anything set as dialogue is an instruction you can give the agent word for word; adapt paths and filenames to the production.</span></p>
     </div>
     <p class="prepared">Prepared for the AVS screenwriting team &middot; July 2026</p>
   </header>
-<section class="sheet" id="page-1" aria-label="Page one">
+<section class="sheet" id="page-1" aria-label="Page one: Draft and test a workflow">
     <span class="pagenum" aria-hidden="true">1.</span>
     <p class="trans">Fade in:</p>
-    <h2 class="slug">The second good pass belongs in a file</h2>
+    <h2 class="slug">The second reviewed success belongs in a file</h2>
 
-    <p>A strong session disappears when its reasoning lives only in chat. That is acceptable for discovery, not recurring team work. The first successful run is an example. When the same pass succeeds again, treat it as a candidate procedure: a named file that captures the repeatable decisions without pretending the conversation itself was the system.</p>
+    <p>One reviewed run may depend on tacit context. After a second reviewed success, compare the runs and document the sequence, constraints, and human decisions that produced the accepted output shape. The result is ready for a fresh-session test, but it is not yet trusted team procedure.</p>
 
     <div class="rules">
       <p><strong>Rule 1: File only work the team expects to repeat.</strong></p>
-      <p><strong>Rule 2: State files, modes, outputs, approvals, and stops.</strong></p>
+      <p><strong>Rule 2: State files, modes, outputs, approvals, and stop conditions.</strong></p>
       <p><strong>Rule 3: When a run exposes a defect, correct the workflow.</strong></p>
     </div>
 
     <ol class="steps">
       <li>
-        <p><strong>Choose a pass with a known good result.</strong> Repetition alone is not enough. Start with self-coverage: a bounded task that has run at least twice and produced an output the team reviewed. Later guides can file prediction scoring, outline stress tests, panel reads, and condensing after those practices exist. Name the stable goal and the human decision the output supports. Leave one-off exploration, taste calls, and project exceptions in the project instructions.</p>
-        <p>A procedure should inherit a judgment the team understands, not grant authority to a result merely because the agent finished it.</p>
+        <p><strong>Choose a pass with two reviewed successes.</strong> Start with self-coverage: a bounded task the team has run at least twice and whose outputs a writer reviewed. Wait to document prediction scoring, outline stress tests, panel reads, or condensing until each has also produced two reviewed results. Name the stable goal and the human decision the output supports. Put production-specific exceptions in <code>projects/[production]/project-instructions.md</code>.</p>
+        <p>Document criteria the team has already reviewed. An agent finishing the run does not approve its output.</p>
       </li>
 
       <li>
@@ -135,32 +135,32 @@
         <div class="dialogue">
           <p class="cue">The Writer</p>
           <p class="paren">(to the agent)</p>
-          <p class="lines">PROPOSE only. Turn the approved run in <code>projects/return-visit/coverage/2026-07-10-draft-3.md</code> into <code>workflows/self-coverage.md</code>. Include goal, named inputs, ASK-only steps, output shape, approval point, and stop conditions. Preserve the logic, not chat wording. Show me the file before saving.</p>
+          <p class="lines">PROPOSE only. Compare the reviewed runs in <code>projects/return-visit/coverage/2026-07-03-draft-2.md</code> and <code>projects/return-visit/coverage/2026-07-10-draft-3.md</code>. Report whether <code>workflows/self-coverage.md</code> and <code>workflows/README.md</code> exist. Preview the workflow&rsquo;s full proposed contents in chat, or a minimal diff if it exists. Include goal, named inputs, ASK-only steps, output shape, approval point, and stop conditions. Do not create or change files. Wait for a separate APPLY instruction naming the target.</p>
         </div>
-        <p class="expected"><strong>You should get:</strong> a short procedure another session can understand. <strong>Next:</strong> remove anything that depends on unstated memory.</p>
+        <p class="expected"><strong>You should get:</strong> an in-chat preview whose goal, inputs, modes, output, approval point, and stop conditions can be checked. <strong>Next:</strong> find hidden memory such as &ldquo;as discussed,&rdquo; &ldquo;the usual files,&rdquo; or &ldquo;use the standard rubric.&rdquo;</p>
       </li>
 
       <li>
-        <p><strong>Strip away conversational debris.</strong> Delete greetings, retries, abandoned wording, and details that belong only to the completed production. Keep the sequence, constraints, definitions, evidence requirements, and decision gates that made the pass trustworthy. Replace &ldquo;as discussed&rdquo; with the actual rule and &ldquo;the usual material&rdquo; with named paths. If a step cannot explain why it exists, it is not ready to become team procedure.</p>
+        <p><strong>Strip away conversational debris.</strong> Delete greetings, retries, abandoned wording, and details that belong only to the completed production. Keep the sequence, constraints, definitions, evidence requirements, and decision gates that made the pass trustworthy. Replace &ldquo;as discussed&rdquo; with the actual rule and &ldquo;the usual material&rdquo; with named paths. If the purpose of a step cannot be stated, the procedure is not ready for team use.</p>
       </li>
 
       <li class="column-break">
-        <p><strong>Make every dependency and mode explicit.</strong> Name each required file, including the target draft and the rubric or reviewer profile it depends on. State what happens if one is missing, stale, contradictory, or unreadable. Begin every numbered step with <strong>ASK</strong>, <strong>PROPOSE</strong>, or <strong>APPLY</strong>; a workflow cannot quietly turn analysis into an edit. Creative changes never reach APPLY before a visible human approval point.</p>
+        <p><strong>Make every dependency and mode explicit.</strong> Name each required file with an exact path or a placeholder such as <code>[target-draft-path]</code>, <code>[rubric-path]</code>, or <code>[reviewer-profile-path]</code>. State what happens if one is missing, stale, contradictory, or unreadable. Begin every numbered step with <strong>ASK</strong>, <strong>PROPOSE</strong>, or <strong>APPLY</strong>. ASK reads and reports without file changes; PROPOSE previews in chat without file changes; APPLY changes only files named in a writer-approved instruction.</p>
       </li>
 
       <li>
-        <p><strong>Design the output before polishing the instructions.</strong> Output shape is part of quality: &ldquo;three cited concerns, each separated into evidence, inference, and conflict&rdquo; can be checked; &ldquo;helpful coverage&rdquo; cannot. Say which file, table, or section the run produces, where the writer decides, and what the workflow must never change. Keep one goal, one decision, and one output shape per page. Split the procedure when those diverge.</p>
+        <p><strong>Design the output before polishing the instructions.</strong> &ldquo;Up to three concerns supported by citations, with evidence, inference, and conflict separated&rdquo; can be checked; &ldquo;helpful coverage&rdquo; cannot. Say whether the run reports in chat or writes to an approved path, where the writer decides, and what the run must never change. A one-page workflow should support one decision and one output shape. Split it when either changes.</p>
 
         <div class="folder-map">
           <p class="aside-label">One-page workflow anatomy</p>
-          <div class="fm-row"><span class="fm-name">GOAL</span><span class="fm-desc">find evidence-grounded concerns before send-up</span></div>
-          <div class="fm-row"><span class="fm-name">USE / NOT</span><span class="fm-desc">preflight coverage / not revision or prediction</span></div>
-          <div class="fm-row"><span class="fm-name">INPUTS</span><span class="fm-desc">draft PDF &middot; committee rubric &middot; reviewer profile</span></div>
-          <div class="fm-row"><span class="fm-name">STEPS</span><span class="fm-desc">numbered, each with an explicit mode</span></div>
-          <div class="fm-row"><span class="fm-name">OUTPUT</span><span class="fm-desc">cited coverage; evidence / inference / conflict separated</span></div>
-          <div class="fm-row"><span class="fm-name">APPROVAL</span><span class="fm-desc">writer decides whether any concern merits revision</span></div>
-          <div class="fm-row"><span class="fm-name">STOP</span><span class="fm-desc">unreadable input &middot; missing source &middot; expanded scope</span></div>
-          <div class="fm-row"><span class="fm-name">STATUS</span><span class="fm-desc">version &middot; owner &middot; last-tested production and date</span></div>
+          <div class="fm-row"><span class="fm-name">GOAL</span><span class="fm-desc">find cited concerns before the writer approves a draft</span></div>
+          <div class="fm-row"><span class="fm-name">USE / NOT</span><span class="fm-desc">use for preflight coverage; do not revise or predict notes</span></div>
+          <div class="fm-row"><span class="fm-name">INPUTS</span><span class="fm-desc">target draft path &middot; rubric path &middot; reviewer-profile path</span></div>
+          <div class="fm-row"><span class="fm-name">STEPS</span><span class="fm-desc">numbered; each begins ASK, PROPOSE, or APPLY</span></div>
+          <div class="fm-row"><span class="fm-name">OUTPUT</span><span class="fm-desc">in-chat coverage with citations and separated reasoning</span></div>
+          <div class="fm-row"><span class="fm-name">APPROVAL</span><span class="fm-desc">writer chooses whether a cited concern merits revision</span></div>
+          <div class="fm-row"><span class="fm-name">STOP</span><span class="fm-desc">stop for missing or unreadable input, or expanded scope</span></div>
+          <div class="fm-row"><span class="fm-name">STATUS</span><span class="fm-desc">owner, version, trust status, last-tested production and date</span></div>
         </div>
       </li>
 
@@ -169,30 +169,30 @@
         <div class="dialogue">
           <p class="cue">The Writer</p>
           <p class="paren">(to the agent)</p>
-          <p class="lines">ASK only. Read <code>workflows/self-coverage.md</code> as if you had no prior chat. List every missing file, undefined term, hidden assumption, or step whose mode is unclear. Do not rewrite it.</p>
+          <p class="lines">ASK only. Review the in-chat preview proposed for <code>workflows/self-coverage.md</code>. List each missing path, undefined term, hidden assumption, or unclear mode. Do not rewrite the preview or change any file.</p>
         </div>
-        <p class="expected"><strong>You should get:</strong> a failure list, not reassurance. <strong>Next:</strong> correct the workflow, then test it in a fresh session.</p>
-        <p>Save approved procedures under <code>workflows/</code>; list their goal, owner, version, and status — <strong>trusted</strong>, <strong>untrusted</strong>, or <strong>retest required</strong> — in <code>workflows/README.md</code>. A second writer should not need the original chat or its author beside them.</p>
+        <p class="expected"><strong>You should get:</strong> a cited list of missing or ambiguous instructions. <strong>Next:</strong> correct the preview, approve it, apply only the named workflow files, then test the saved file in a fresh session.</p>
+        <p>After the writer approves the preview, use a separate APPLY instruction naming <code>workflows/self-coverage.md</code> and <code>workflows/README.md</code>; no other file may change. Save the approved procedure under <code>workflows/</code>. In <code>workflows/README.md</code>, record its goal, owner, version, and status: <strong>trusted</strong>, <strong>untrusted</strong>, or <strong>retest required</strong>. Inspect both diffs before trusting the workflow.</p>
         <div class="ready-check">
           <p class="aside-label">Ready when</p>
-          <p>A fresh session can name the goal, required files, prohibited actions, output shape, stop conditions, and approval point from the workflow alone &mdash; before it runs a step.</p>
+          <p>In a fresh session, a second writer can identify the goal, required files, prohibited actions, output shape, stop conditions, and approval point from the workflow before running a step.</p>
         </div>
       </li>
     </ol>
 
     <p class="trans trans-out">Cut to:</p>
   </section>
-<section class="sheet" id="page-2" aria-label="Page two">
+<section class="sheet" id="page-2" aria-label="Page two: Run and repair a workflow">
     <span class="pagenum" aria-hidden="true">2.</span>
-    <h2 class="slug">Short asks, consistent runs</h2>
+    <h2 class="slug">Run the workflow by name</h2>
 
-    <p>Once a procedure passes the fresh-session test, run it by filename and target. The shorter request is not a shortcut; it points to a fuller, reviewable contract. The workflow supplies the method. The request supplies this production&rsquo;s target.</p>
+    <p>Once a procedure passes the fresh-session test, run it by filename and target. The workflow states the reviewed method; the request names this production&rsquo;s draft. The agent must still stop at every documented approval point and before any unapproved file change.</p>
 
     <div class="section-block">
       <div class="dialogue">
         <p class="cue">The Writer</p>
         <p class="paren">(to the agent)</p>
-        <p class="lines">ASK only. Run <code>workflows/self-coverage.md</code> on <code>projects/return-visit/draft-3.pdf</code>. Use the rubric and reviewer profile named by the workflow. Stop on any missing or unreadable input and before every file change.</p>
+        <p class="lines">ASK only. Run <code>workflows/self-coverage.md</code> on <code>projects/return-visit/draft-3.pdf</code>. Use the rubric and reviewer profile paths named by the workflow. Return the documented output in chat. Stop on any missing or unreadable input. Do not create or change files.</p>
       </div>
       <p class="expected"><strong>You should get:</strong> the same output shape promised by the workflow. <strong>Next:</strong> compare the run with the procedure before judging the prose.</p>
     </div>
@@ -200,56 +200,56 @@
     <div class="section-block">
       <p><span class="runin">Review on two levels.</span> Separate whether the agent followed the procedure from whether the procedure described quality well enough:</p>
       <ul class="habits">
-        <li><strong>Execution failure:</strong> a clear step was skipped, misread, or performed in the wrong mode. Point to the line, expose the mismatch, and rerun only from clean inputs.</li>
-        <li><strong>Procedure failure:</strong> a faithful run could satisfy the words and still omit, blur, or contradict something quality required. Change the canonical workflow, not merely this run.</li>
+        <li><strong>Execution failure:</strong> the run skipped or misread a clear instruction, or used the wrong mode. Cite the workflow line, restore any unauthorized change, and rerun from inspected inputs without changing the procedure.</li>
+        <li><strong>Procedure failure:</strong> the run followed the written instructions, but those instructions allowed a required check or output to be omitted, blurred, or contradicted. Repair the canonical workflow before rerunning it.</li>
       </ul>
-      <p>That distinction keeps diagnosis honest. Do not compensate for a procedure failure with a longer one-off prompt or a hand-repaired output; both leave the same trap for the next writer.</p>
+      <p>Use the failed check to decide which case occurred. A longer one-off prompt or hand-repaired output does not correct a defect in the canonical workflow.</p>
     </div>
 
     <div class="section-block">
-      <p><span class="runin">Repair the smallest responsible unit.</span> Treat a failed run as evidence about the procedure. Locate the line that permitted the failure, then request a minimal diff:</p>
+      <p><span class="runin">Repair the line that allowed the failure.</span> Treat a failed run as evidence about the procedure. Locate the instruction that permitted the result, then request a minimal diff:</p>
       <div class="dialogue">
         <p class="cue">The Writer</p>
         <p class="paren">(to the agent)</p>
-        <p class="lines">PROPOSE only. The latest run failed this requirement: <code>[describe the missing or incorrect result]</code>. Compare the output with <code>workflows/self-coverage.md</code>, identify the line that allowed the failure, and show the smallest preventive diff. Change neither file until I approve.</p>
+        <p class="lines">PROPOSE only. The output at <code>[failed-output-path]</code> did not meet this requirement: <code>[missing-or-incorrect-result]</code>. Compare that output with <code>[workflow-path]</code>. Cite the workflow line that allowed the failure and preview the smallest preventive diff in chat. Do not change either file.</p>
       </div>
-      <p class="expected"><strong>You should get:</strong> one diagnosed defect and a minimal procedure change. <strong>Next:</strong> approve the diff, rerun from clean inputs, and label the workflow last-tested.</p>
-      <p>Keep one owner for the canonical file. Record what changed, advance the version, and archive the replaced version intact. If a rubric, reviewer profile, or folder schema changes, mark affected workflows for retest; a previously good run does not prove that a changed dependency still works.</p>
+      <p class="expected"><strong>You should get:</strong> one diagnosed defect and a minimal procedure diff. <strong>Next:</strong> confirm <code>[workflow-archive-path]</code> is unused, then issue a separate APPLY naming that archive and <code>[workflow-path]</code>. Inspect both changes and rerun from inspected inputs.</p>
+      <p>Keep one owner for the canonical file. Use another APPLY limited to <code>workflows/README.md</code> to record the change, version, and last test. If a rubric, reviewer profile, or folder schema changes, mark affected workflows for retest; a prior result does not test the changed dependency.</p>
     </div>
 
     <div class="section-block column-break">
-      <p><span class="runin">Split before the page becomes a platform.</span> One page is a design constraint. A long workflow often hides two different goals or approval decisions:</p>
+      <p><span class="runin">Split workflows that require two decisions.</span> A one-page workflow should support one goal and one writer decision. If coverage instructions also ask for prediction filing, revision, or another decision, identify the boundary:</p>
       <div class="dialogue">
         <p class="cue">The Writer</p>
         <p class="paren">(to the agent)</p>
-        <p class="lines">ASK only. Review <code>workflows/self-coverage.md</code>. Does it mix coverage with prediction filing, revision, or another decision? If so, show where the boundary belongs and why. Change nothing.</p>
+        <p class="lines">ASK only. Review <code>workflows/self-coverage.md</code>. Does it mix coverage with prediction filing, revision, or another decision? If so, show where the boundary belongs and why. Do not change any file.</p>
       </div>
       <p class="expected"><strong>You should get:</strong> a reasoned keep-or-split decision. <strong>Next:</strong> split only when the reader would otherwise make two different decisions.</p>
-      <p>Do not proceduralize every task. Discovery, creative judgment, and unusual production needs may remain direct conversations. Shared workflows earn their place by making a bounded, repeated team pass easier to run and easier to inspect.</p>
+      <p>Not every task needs a shared workflow. Discovery, creative judgment, and unusual production needs may remain direct conversations. Document only a bounded, repeated team pass that becomes easier to run and inspect from a canonical file.</p>
     </div>
 
     <div class="section-block">
-      <p><span class="runin">Habits that compound.</span></p>
+      <p><span class="runin">Keep workflows ready to run.</span></p>
       <ul class="habits">
         <li><strong>Name workflows by outcome, not tool:</strong> <code>self-coverage.md</code>, not <code>claude-prompt.md</code>.</li>
         <li><strong>Use named inputs.</strong> Paths and source roles replace &ldquo;the usual files.&rdquo;</li>
-        <li><strong>Keep choices visible.</strong> Every route to APPLY passes an explicit human approval point.</li>
+        <li><strong>Require writer approval.</strong> Every APPLY instruction names the approved file and change.</li>
         <li><strong>Record version and last test.</strong> Include production, date, and the person who reviewed the result.</li>
         <li><strong>Retest dependencies.</strong> Rubric, profile, policy, or folder changes can invalidate a procedure.</li>
-        <li><strong>Keep exceptions local.</strong> Project instructions should not bloat the shared workflow.</li>
+        <li><strong>Keep exceptions local.</strong> Put them in <code>projects/[production]/project-instructions.md</code>, not the shared workflow.</li>
       </ul>
     </div>
 
     <div class="recovery">
       <p class="aside-label">When a workflow becomes untrusted</p>
-      <p>Wrong input, wrong mode, silent file changes, or dependence on unstated chat: stop the run; inspect the sources and diff; restore affected files; mark the workflow untrusted; then repair and fresh-session test it before anyone runs it again.</p>
+      <p>For a wrong input, wrong mode, silent file change, or dependence on unstated chat, stop the run. Inspect the sources and diff. Restore only unauthorized hunks, preserving later human work. Mark the workflow untrusted, repair it, and run a fresh-session test before reuse.</p>
     </div>
 
-    <p><span class="runin">Guardrail.</span> Repeatability is not correctness. A procedure can reproduce a bad judgment perfectly, and consistent output is not evidence that the underlying criterion is sound. Approved sources, explicit uncertainty, writer judgment, and periodic fresh-session tests remain the standard. The workflow coordinates the pass; it does not inherit authorship or approval.</p>
+    <p><span class="runin">Guardrail.</span> Repeatability is not correctness. A procedure can reproduce a bad judgment perfectly, and consistent output is not evidence that the underlying criterion is sound. Keep approved sources, explicit uncertainty, writer judgment, and periodic fresh-session tests in the process. The writer retains authorship and approval.</p>
 
     <div class="ready-check">
-      <p class="aside-label">Proof of done</p>
-      <p>The same writer in a fresh session &mdash; or a second writer &mdash; can name the workflow and target, receive the documented output shape, reach the stated approval point, and explain every stop without recovering the original conversation.</p>
+      <p class="aside-label">Ready when</p>
+      <p>A writer names the workflow and target, receives the documented output, and reaches the approval point without recovering the original conversation.</p>
     </div>
 
     <p class="trans trans-out">Fade out.</p>

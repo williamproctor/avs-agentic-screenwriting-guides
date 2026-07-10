@@ -1,6 +1,6 @@
 # AVS Agentic Screenwriting Field Guides
 
-A six-guide website for building an evidence-grounded agentic screenwriting practice without handing over authorship or judgment.
+Six practical guides for using agents around the screenwriting process, never in the writer's chair. AVS writers keep authorship and judgment; agents organize evidence, test coverage, and carry out approved work.
 
 ## Read the series
 
@@ -24,4 +24,4 @@ python3 build_site.py
 python3 -m http.server 8000 --directory docs
 ```
 
-The site is generated into `docs/`, which is published through GitHub Pages.
+`build_site.py` writes the site to `docs/`. GitHub Pages publishes that directory at the URL above.

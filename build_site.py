@@ -34,8 +34,8 @@ GUIDES = [
         1,
         "Foundation",
         "Build the Folder Before the First Scene",
-        "Building a story editor grounded in AVS evidence — and bounded by the writer’s judgment",
-        "Build trustworthy context, evidence, boundaries, and a daily working practice before an agent touches a scene.",
+        "Give the agent AVS evidence. Keep the writer in charge.",
+        "Set up the team brief, working agreement, rubric, and version history before asking an agent to review a scene.",
         "01-build-the-folder.html",
         "AVS Agentic Screenwriting Guide - revised.html",
         "AVS Agentic Screenwriting Guide - revised.pdf",
@@ -45,8 +45,8 @@ GUIDES = [
         2,
         "Calibration",
         "Keep Score Before You Trust the Read",
-        "Turning self-coverage into measured trust — and knowing where it blinds you",
-        "Freeze pre-review concerns, compare them with observed notes, and learn where the preflight is useful, noisy, or blind.",
+        "See what self-coverage catches, misses, and overcalls.",
+        "Save the agent's concerns before review, compare them with human notes, and record catches, misses, false alarms, and unresolved cases.",
         "02-keep-score.html",
         "AVS Agentic Screenwriting Guide 02 - Keep Score Before You Trust the Read.html",
         "AVS Agentic Screenwriting Guide 02 - Keep Score Before You Trust the Read.pdf",
@@ -56,8 +56,8 @@ GUIDES = [
         3,
         "Procedure",
         "File the Workflow, Not the Conversation",
-        "Making the team’s quality repeatable without retyping the room",
-        "Turn a repeated good pass into a one-page procedure with named files, modes, outputs, approvals, and stops.",
+        "Save a reviewed success as a procedure the team can run again.",
+        "After a second reviewed success, save the steps, files, stop conditions, and approval points in one reusable procedure.",
         "03-file-the-workflow.html",
         "AVS Agentic Screenwriting Guide 03 - File the Workflow, Not the Conversation.html",
         "AVS Agentic Screenwriting Guide 03 - File the Workflow, Not the Conversation.pdf",
@@ -67,8 +67,8 @@ GUIDES = [
         4,
         "Development",
         "Stress-Test the Story Before the Pages",
-        "Widening premises and outlines while the writer still owns every choice",
-        "Use production truth, sourced research, and bounded alternatives to pressure-test the story without giving away the writing.",
+        "Pressure-test premises and outlines while the writer keeps every story choice.",
+        "Check a premise or outline against the story bible and source log, then identify up to three supported risks before revising pages.",
         "04-stress-test-the-story.html",
         "AVS Agentic Screenwriting Guide 04 - Stress-Test the Story Before the Pages.html",
         "AVS Agentic Screenwriting Guide 04 - Stress-Test the Story Before the Pages.pdf",
@@ -78,8 +78,8 @@ GUIDES = [
         5,
         "Pre-approval",
         "Widen the Room Before Approval Day",
-        "Bounded revision, independent lenses, and a wider read before send-up",
-        "Revise one note at a time, run independent analytical lenses, and assemble an inspectable send-up gate.",
+        "Test a draft with independent reads before it goes up for approval.",
+        "Address one note through an approved revision, compare isolated coverage passes, and assemble the files an approver needs.",
         "05-widen-the-room.html",
         "AVS Agentic Screenwriting Guide 05 - Widen the Room Before Approval Day.html",
         "AVS Agentic Screenwriting Guide 05 - Widen the Room Before Approval Day.pdf",
@@ -89,8 +89,8 @@ GUIDES = [
         6,
         "Stewardship",
         "Share the Brain; Keep It Sharp",
-        "Shared inheritance, deliberate pruning, and the habits that keep craft sharp",
-        "Share one authoritative source, preserve raw evidence, govern adoption, prune derived context, and onboard the next writer.",
+        "Share the working folder without losing its evidence, rules, or history.",
+        "Review proposed workflow changes, preserve raw notes, condense outdated context, and onboard the next writer from approved exemplars.",
         "06-share-the-brain.html",
         "AVS Agentic Screenwriting Guide 06 - Share the Brain - Keep It Sharp.html",
         "AVS Agentic Screenwriting Guide 06 - Share the Brain - Keep It Sharp.pdf",
@@ -229,8 +229,8 @@ def guide_page(guide: Guide, masthead: str, sheets: str) -> str:
         pagination.append(
             """
       <a class="next" href="../index.html#guides">
-        <span class="pagination-label">Series complete</span>
-        <span class="pagination-title">Return to the guide library</span>
+        <span class="pagination-label">All six guides</span>
+        <span class="pagination-title">Choose the guide your team needs</span>
       </a>"""
         )
 
@@ -278,15 +278,15 @@ def guide_card(guide: Guide) -> str:
           <span class="guide-card-number">Guide {guide.number:02d} · {html.escape(guide.phase)}</span>
           <h3>{html.escape(guide.title)}</h3>
           <p>{html.escape(guide.description)}</p>
-          <span class="guide-card-meta"><span>Two pages</span><span>PDF included</span></span>
+          <span class="guide-card-meta"><span>Two pages</span><span>Downloadable PDF</span></span>
         </a>"""
 
 
 def index_page() -> str:
     cards = "".join(guide_card(guide) for guide in GUIDES)
     return f"""{document_head(
-        "Agentic Screenwriting Field Guides",
-        "Six principles-first guides for building an evidence-grounded agentic screenwriting practice without handing over the writing.",
+        "Agentic Screenwriting",
+        "Set up evidence files, test agent coverage against human notes, and save approved workflows. The writer keeps every story decision.",
         "",
         "",
     )}
@@ -297,7 +297,7 @@ def index_page() -> str:
     <section class="hero" aria-labelledby="site-title">
       <p class="hero-kicker">AVS · Screenwriting Team</p>
       <h1 id="site-title">Agentic Screenwriting Field Guides</h1>
-      <p class="hero-copy">Six principles-first guides for building an evidence-grounded editorial practice without handing over the writing. Start with durable context; end with a system the next writer can inherit.</p>
+      <p class="hero-copy">AVS puts agents around the writing, not in the writer's chair. These six guides show how to organize evidence, test coverage, and carry out approved work while every story decision stays with the writer.</p>
       <div class="hero-actions">
         <a class="button button-primary" href="guides/{GUIDES[0].filename}">Start with Guide 1</a>
         <a class="button" href="#guides">Browse all guides</a>
@@ -307,11 +307,11 @@ def index_page() -> str:
     <section class="library" id="guides" aria-labelledby="library-title">
       <div class="section-header">
         <h2 id="library-title">The six-guide series</h2>
-        <p>Read in order for the full operating system, or jump to the stage your team is working through now.</p>
+        <p>Read in order from folder setup through team handoff, or jump to the stage your team needs now.</p>
       </div>
       <div class="guide-search">
         <label for="guide-search">Find a guide by title, phase, or topic</label>
-        <input id="guide-search" type="search" placeholder="Try “revision,” “workflow,” or “stewardship”" data-guide-search>
+        <input id="guide-search" type="search" placeholder="Try &quot;revision,&quot; &quot;workflow,&quot; or &quot;stewardship&quot;" data-guide-search>
       </div>
       <div class="guide-grid">{cards}
       </div>
@@ -321,8 +321,8 @@ def index_page() -> str:
     <section class="about" id="about" aria-labelledby="about-title">
       <h2 id="about-title">What this series protects</h2>
       <div class="about-copy">
-        <p>The agent may organize evidence, widen options, expose consequences, and carry out approved mechanical work. It does not become the author, the committee, or the source of truth.</p>
-        <p>Across all six guides, raw evidence stays intact, uncertainty stays visible, creative work defaults to proposal, and a person approves what changes and what leaves the building.</p>
+        <p>Use agents to organize evidence, test alternatives, trace consequences, and carry out approved mechanical work. Writers make the story decisions, and the team's files remain the record.</p>
+        <p>Keep raw evidence intact and label uncertainty. Preview creative changes before applying them, and require a person to approve changes and anything sent outside AVS.</p>
       </div>
     </section>
   </main>
@@ -336,8 +336,8 @@ def index_page() -> str:
 
 def not_found_page() -> str:
     return f"""{document_head(
-        "Page not found",
-        "The requested AVS field guide page could not be found.",
+        "Guide page missing",
+        "We could not find that AVS field guide page. Open the guide library to choose another.",
         "404.html",
         "",
     )}
@@ -346,8 +346,8 @@ def not_found_page() -> str:
   <main class="site-shell landing-shell" id="main-content">
     <section class="hero">
       <p class="hero-kicker">404 · Page not found</p>
-      <h1>That page is not in the folder.</h1>
-      <p class="hero-copy">Return to the six-guide library and choose the stage you need.</p>
+      <h1>We couldn't find that page.</h1>
+      <p class="hero-copy">Open the six-guide library and choose the guide your team needs.</p>
       <div class="hero-actions"><a class="button button-primary" href="index.html">View all guides</a></div>
     </section>
   </main>

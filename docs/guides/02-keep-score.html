@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Freeze pre-review concerns, compare them with observed notes, and learn where the preflight is useful, noisy, or blind.">
+  <meta name="description" content="Save the agent&#x27;s concerns before review, compare them with human notes, and record catches, misses, false alarms, and unresolved cases.">
   <meta name="theme-color" content="#f7f3ea">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Keep Score Before You Trust the Read">
-  <meta property="og:description" content="Freeze pre-review concerns, compare them with observed notes, and learn where the preflight is useful, noisy, or blind.">
+  <meta property="og:description" content="Save the agent&#x27;s concerns before review, compare them with human notes, and record catches, misses, false alarms, and unresolved cases.">
   <meta property="og:url" content="https://williamproctor.github.io/avs-agentic-screenwriting-guides/guides/02-keep-score.html">
   <link rel="canonical" href="https://williamproctor.github.io/avs-agentic-screenwriting-guides/guides/02-keep-score.html">
   <link rel="stylesheet" href="../assets/site.css">
@@ -105,13 +105,13 @@
 <header class="masthead">
     <p class="eyebrow">AVS &middot; Screenwriting Team &middot; Field Guide 2 of 6</p>
     <h1>Keep Score Before You Trust the Read</h1>
-    <p class="subtitle">Turning self-coverage into measured trust — and knowing where it blinds you</p>
+    <p class="subtitle">Measure what self-coverage catches, misses, and overcalls.</p>
     <div class="intro">
-      <p>Self-coverage becomes useful when its claims are recorded before review and tested against the notes that actually return. Page one freezes a scorable preflight. Page two grades it, finds blind spots and false alarms, and turns repeated outcomes into human-reviewed rubric proposals. <span class="convention">Anything set as dialogue is an instruction you can give the agent word for word; adapt names, dates, and files to the production.</span></p>
+      <p>Self-coverage becomes useful when its claims are recorded before review and compared with the notes that actually return. Page one records a scorable preflight before send-up. Page two compares it with returned notes, logs misses and false alarms, and allows only repeated patterns to reach human rubric review. <span class="convention">Anything set as dialogue is an instruction you can give the agent word for word; adapt names, dates, and file paths to the production.</span></p>
     </div>
     <p class="prepared">Prepared for the AVS screenwriting team &middot; July 2026</p>
   </header>
-<section class="sheet" id="page-1" aria-label="Page one">
+<section class="sheet" id="page-1" aria-label="Guide 2, page one: Turn the preflight into a record">
     <span class="pagenum" aria-hidden="true">1.</span>
     <p class="trans">Fade in:</p>
     <h2 class="slug">Turn the preflight into a record</h2>
@@ -126,7 +126,7 @@
 
     <ol class="steps">
       <li>
-        <p><strong>Give every production its own ledger.</strong> Save self-coverage under <code>projects/[production]/coverage/</code> and add <code>predictions/</code> beside it. Keep three artifacts there: a dated prediction file for each draft, a cumulative <code>scorecard.md</code>, and a <code>watch-list.md</code>. Predictions say what the preflight expected; the scorecard records what happened; the watch-list gathers repeated outcomes worth examining. Keep the draft identifier consistent across coverage, prediction, notes, and scorecard so comparisons cannot quietly cross versions.</p>
+        <p><strong>Give every production its own ledger.</strong> Save self-coverage under <code>projects/[production]/coverage/</code> and create <code>projects/[production]/predictions/</code> beside it. In <code>predictions/</code>, keep a dated file per draft, <code>scorecard.md</code>, and <code>watch-list.md</code>. Predictions record expectations; the scorecard records outcomes; the watch-list holds repeated results worth examining. Use one draft identifier across coverage, predictions, notes, and scorecard so versions cannot cross.</p>
       </li>
 
       <li>
@@ -138,9 +138,9 @@
         <div class="dialogue">
           <p class="cue">The Writer</p>
           <p class="paren">(to the agent)</p>
-          <p class="lines">ASK only. Read <code>projects/return-visit/draft-3.pdf</code> against <code>rubrics/committee.md</code> and the reviewer profile for this stage. Write cited coverage to <code>projects/return-visit/coverage/2026-07-10-draft-3.md</code>; separate evidence, inference, and conflict. Do not fix or edit the draft.</p>
+          <p class="lines">PROPOSE only. Read <code>projects/return-visit/draft-3.pdf</code> against <code>rubrics/committee.md</code> and <code>rubrics/[stage]-reviewer-profile.md</code>. Show the full contents proposed for <code>projects/return-visit/coverage/2026-07-10-draft-3.md</code>, separating evidence, inference, and conflict. Change nothing; save nothing.</p>
         </div>
-        <p class="expected"><strong>You should get:</strong> a named coverage file that preserves the complete preflight. <strong>Next:</strong> verify its citations before freezing predictions.</p>
+        <p class="expected"><strong>You should get:</strong> full cited coverage and no file changes. <strong>Next:</strong> verify citations, then APPLY only the named coverage file.</p>
       </li>
 
       <li>
@@ -148,9 +148,9 @@
         <div class="dialogue">
           <p class="cue">The Writer</p>
           <p class="paren">(to the agent)</p>
-          <p class="lines">ASK only. Copy every concern from <code>projects/return-visit/coverage/2026-07-10-draft-3.md</code> into <code>projects/return-visit/predictions/2026-07-10-draft-3.md</code>. For each, record page or beat, rubric criterion, original source note, and confidence. Do not add concerns or change the draft.</p>
+          <p class="lines">PROPOSE only. From <code>projects/return-visit/coverage/2026-07-10-draft-3.md</code>, copy every concern into a full preview of <code>projects/return-visit/predictions/2026-07-10-draft-3.md</code>. Record page or beat, criterion, original source note, and confidence. Add nothing. Change no source or draft; save nothing.</p>
         </div>
-        <p class="expected"><strong>You should get:</strong> a dated, frozen list traceable to coverage and evidence. <strong>Next:</strong> skim it, correct any misstatement, save it, then send the draft up.</p>
+        <p class="expected"><strong>You should get:</strong> a dated prediction preview traceable to coverage and evidence, with no file changes. <strong>Next:</strong> correct it, APPLY only that file, verify the saved copy, then send the draft up.</p>
       </li>
 
       <li>
@@ -158,9 +158,9 @@
         <div class="dialogue">
           <p class="cue">The Writer</p>
           <p class="paren">(to the agent)</p>
-          <p class="lines">After I attach or paste the returned notes: PROPOSE only. Prepare <code>evidence/return-visit/draft-3-notes.md</code>. Add reviewer, date, stage, and draft metadata; preserve the note text verbatim. Show the complete target file and stop before saving it.</p>
+          <p class="lines">After I attach or paste the returned notes: PROPOSE only. Stop if <code>evidence/return-visit/draft-3-notes.md</code> already exists. Preview that file in chat with reviewer, date, stage, and draft metadata; preserve the note text verbatim. Do not create or edit files.</p>
         </div>
-        <p class="expected"><strong>You should get:</strong> a named evidence file with unchanged note text. <strong>Next:</strong> verify it against the source, approve the save, and freeze it.</p>
+        <p class="expected"><strong>You should get:</strong> a named evidence-file preview with verbatim notes and no file changes. <strong>Next:</strong> verify it, APPLY only that evidence file, and freeze the saved copy.</p>
 
         <div class="folder-map">
           <p class="aside-label">One scorable concern</p>
@@ -181,20 +181,20 @@
 
     <p class="trans trans-out">Cut to:</p>
   </section>
-<section class="sheet" id="page-2" aria-label="Page two">
+<section class="sheet" id="page-2" aria-label="Guide 2, page two: Grade the preflight against returned notes">
     <span class="pagenum" aria-hidden="true">2.</span>
-    <h2 class="slug">Let the notes grade the preflight</h2>
+    <h2 class="slug">Grade the preflight against returned notes</h2>
 
     <p>The scorecard measures usefulness against observed notes, not objective story truth and not access to a reviewer&rsquo;s mind. Silence does not prove a predicted concern was artistically wrong; a committee may notice an issue and choose not to mention it. Score only what the record supports.</p>
 
-    <p><span class="runin">Pair the records in both directions.</span> Match predictions to notes by substance and location, then read the notes backward for concerns the preflight missed. Classify substantive issues, not matching phrases. Repeated misses, false alarms, disputed matches, and contrary examples may enter the watch-list; one round does not rewrite a rubric.</p>
+    <p><span class="runin">Pair the records in both directions.</span> Match each prediction to notes by substance and location. Then check each returned note against the frozen predictions. Compare issues, not wording. Repeated misses, false alarms, disputed matches, and contrary examples may enter the watch-list; one round does not rewrite a rubric.</p>
 
     <div class="section-block">
       <p><span class="runin">Use four classifications.</span></p>
       <ul class="habits">
-        <li><strong>Hit:</strong> the note raises the same substantive issue at the same location.</li>
-        <li><strong>Miss:</strong> the committee raises a material issue absent from the predictions.</li>
-        <li><strong>False alarm:</strong> the prediction is not raised and creates no visible problem in the observed review.</li>
+        <li><strong>Hit:</strong> a returned note raises the same substantive issue in the same scene, beat, or page range.</li>
+        <li><strong>Miss:</strong> a returned note raises a material issue absent from the frozen predictions.</li>
+        <li><strong>False alarm:</strong> no returned note raises the prediction. This describes only the observed review; it does not prove the concern wrong or unnoticed.</li>
         <li><strong>Unresolved:</strong> wording or location overlaps, but the evidence is too ambiguous to classify.</li>
       </ul>
       <p>Keep unresolved cases unresolved. Do not turn a thematic resemblance into a hit or treat every unmentioned concern as a definitive false alarm. Classification describes the alignment between two records; it does not rank the note, the writer, or the draft. Quote enough context to let another person challenge the match.</p>
@@ -204,13 +204,13 @@
       <div class="dialogue">
         <p class="cue">The Writer</p>
         <p class="paren">(to the agent)</p>
-        <p class="lines">ASK only. Compare <code>evidence/return-visit/draft-3-notes.md</code> with <code>projects/return-visit/predictions/2026-07-10-draft-3.md</code>. Classify each item as hit, miss, false alarm, or unresolved. Quote both files for every classification. Change neither source file.</p>
+        <p class="lines">ASK only. Compare <code>evidence/return-visit/draft-3-notes.md</code> with <code>projects/return-visit/predictions/2026-07-10-draft-3.md</code>. Classify each prediction as hit, false alarm, or unresolved. Quote it and any match; state when none exists. Then classify material notes absent from predictions as misses, quoting each note. Quote both files only when both are relevant. Change neither file.</p>
       </div>
-      <p class="expected"><strong>You should get:</strong> a source-linked score with ambiguity preserved. <strong>Next:</strong> approve or correct each classification before it enters <code>scorecard.md</code>.</p>
+      <p class="expected"><strong>You should get:</strong> cited classifications, with ambiguity unresolved. <strong>Next:</strong> approve or correct each before it enters <code>scorecard.md</code>.</p>
       <div class="dialogue">
         <p class="cue">The Writer</p>
         <p class="paren">(to the agent)</p>
-        <p class="lines">APPLY only my approved classifications to <code>projects/return-visit/predictions/scorecard.md</code>. Append this round; do not rewrite earlier rounds. Update <code>projects/return-visit/predictions/watch-list.md</code> only for a repeated pattern. Show the diff; leave notes and predictions unchanged.</p>
+        <p class="lines">APPLY my approved classifications to <code>projects/return-visit/predictions/scorecard.md</code> and, when warranted, <code>projects/return-visit/predictions/watch-list.md</code>. Append to the scorecard; do not rewrite prior rounds. Update the watch-list only for a specific pattern in at least two independent rounds; cite both. Show the diff. Leave notes and predictions unchanged.</p>
       </div>
       <p class="expected"><strong>You should get:</strong> one appended round and, only when warranted, a traceable watch-list entry. <strong>Next:</strong> inspect the diff before saving the snapshot.</p>
     </div>
@@ -223,9 +223,9 @@
       <div class="dialogue">
         <p class="cue">The Writer</p>
         <p class="paren">(to the agent)</p>
-        <p class="lines">ASK only. Read the last six rounds in <code>projects/return-visit/predictions/scorecard.md</code>. Name recurring misses and false alarms by rubric category. Show supporting rounds and contrary examples. Do not propose a rule from one outcome.</p>
+        <p class="lines">ASK only. Read the last six rounds in <code>projects/return-visit/predictions/scorecard.md</code>. Name recurring misses and false alarms by rubric category. Show supporting rounds and contrary examples. Do not propose a rule from one outcome. Do not create or edit files.</p>
       </div>
-      <p class="expected"><strong>You should get:</strong> a small pattern report, not a verdict. <strong>Next:</strong> decide which patterns belong on the watch-list.</p>
+      <p class="expected"><strong>You should get:</strong> categories with cited rounds, contrary examples, and no forced verdict. <strong>Next:</strong> decide what belongs on the watch-list.</p>
     </div>
 
     <div class="section-block">
@@ -233,13 +233,13 @@
       <div class="dialogue">
         <p class="cue">The Writer</p>
         <p class="paren">(to the agent)</p>
-        <p class="lines">PROPOSE only. For watch-list items supported by at least two independent rounds, draft a rubric addition, softening, or retirement. Cite the underlying notes, state confidence and exceptions, and show the proposed diff. Change nothing until I approve.</p>
+        <p class="lines">PROPOSE only. For watch-list items supported by at least two independent rounds, preview an addition, softening, or retirement for <code>rubrics/committee.md</code>. Cite the underlying notes, state confidence and exceptions, and show the proposed diff in chat. Do not create or edit files.</p>
       </div>
-      <p class="expected"><strong>You should get:</strong> inspectable proposals grounded in multiple rounds. <strong>Next:</strong> adopt, revise, defer, or reject each proposal.</p>
+      <p class="expected"><strong>You should get:</strong> inspectable proposals citing multiple independent rounds. <strong>Next:</strong> adopt, revise, defer, or reject each; APPLY only an approved rubric change.</p>
     </div>
 
     <div class="section-block">
-      <p><span class="runin">Habits that compound.</span></p>
+      <p><span class="runin">Habits for every scoring round.</span></p>
       <ul class="habits">
         <li>File before send-up; score only after notes return.</li>
         <li>Quote both sides of every claimed match.</li>
@@ -251,14 +251,14 @@
 
     <div class="recovery">
       <p class="aside-label">When the score cannot be trusted</p>
-      <p>If the agent rewrites a prediction after seeing notes, matches by vague theme, or cannot quote both sources, discard that score. Restore the frozen file and rescore narrowly. Do not repair contaminated evidence with a confident explanation.</p>
+      <p>If the agent rewrites a prediction, matches by vague theme, or cannot cite the record behind a classification, discard it. Restore only the unauthorized change, preserve later human work, and rescore narrowly. An explanation cannot repair contaminated evidence.</p>
     </div>
 
     <p><span class="runin">Guardrail.</span> Calibration is not clairvoyance. The ledger cannot prove what the committee noticed, what a reviewer privately thought, or whether an unmentioned concern was artistically valid. It can show where self-coverage has been useful, noisy, or blind under observed review conditions. Use that record to direct human attention, never to replace judgment.</p>
 
     <div class="ready-check">
       <p class="aside-label">Proof of done</p>
-      <p>After several real cycles, you can show two useful categories, one recurring miss, one repeated false alarm, and one human-approved rubric decision — with the notes and frozen predictions behind each conclusion.</p>
+      <p>After six independent rounds, or more if evidence is thin, show which categories produced useful hits, any recurring misses or false alarms, and each human-approved rubric decision, with supporting notes and frozen predictions. If no pattern appears, record that; do not manufacture one.</p>
     </div>
 
     <p class="trans trans-out">Fade out.</p>

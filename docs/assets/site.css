@@ -815,33 +815,6 @@ ul.score li::marker {
   font-size: 0.88rem;
 }
 
-.guide-search {
-  width: min(430px, 100%);
-  margin: 0 0 1.2rem;
-}
-
-.guide-search label {
-  display: block;
-  margin-bottom: 0.4rem;
-  color: var(--ink-soft);
-  font-size: 0.78rem;
-  font-weight: 650;
-}
-
-.guide-search input {
-  width: 100%;
-  min-height: 42px;
-  padding: 0.62rem 0.75rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 7px;
-  background: var(--surface);
-  color: var(--ink);
-}
-
-.guide-search input:focus {
-  border-color: var(--blue);
-}
-
 .guide-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -899,16 +872,6 @@ ul.score li::marker {
   font-family: var(--mono);
   font-size: 0.67rem;
   text-transform: uppercase;
-}
-
-.no-results {
-  display: none;
-  margin: 1rem 0 0;
-  padding: 1rem;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  color: var(--ink-soft);
-  background: var(--surface);
 }
 
 .about {

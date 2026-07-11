@@ -309,13 +309,8 @@ def index_page() -> str:
         <h2 id="library-title">The six-guide series</h2>
         <p>Read in order from folder setup through team handoff, or jump to the stage your team needs now.</p>
       </div>
-      <div class="guide-search">
-        <label for="guide-search">Find a guide by title, phase, or topic</label>
-        <input id="guide-search" type="search" placeholder="Try &quot;revision,&quot; &quot;workflow,&quot; or &quot;stewardship&quot;" data-guide-search>
-      </div>
       <div class="guide-grid">{cards}
       </div>
-      <p class="no-results" data-no-results>No guide matches that search. Try a broader term.</p>
     </section>
 
     <section class="about" id="about" aria-labelledby="about-title">
